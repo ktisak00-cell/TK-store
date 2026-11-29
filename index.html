@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>TK STORE</title><meta name="theme-color" content="#0b2a4a"></head><body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Lao:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap">
 <style>
 /* Layout: sticky header with 4 tabs. Receive/Sales start from a photo tile grid, then a short form. Product cards (photo, spec, price, stock) are shared across pages. Teal = sales, slate-blue = purchase cost. */
 :root{
@@ -46,7 +46,7 @@ h1{font:600 18px/1.35 var(--display);margin:0;text-wrap:balance}
 .viewsw a[aria-current=true]{background:var(--accent);color:#06201c}
 .sub{margin:0;font-size:12px;color:var(--ink-2)}
 .curpick select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:2px}
 .tabs a{display:block;text-align:center;padding:8px 2px;min-height:40px;border-radius:6px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:13px}
 .tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
 
@@ -296,7 +296,7 @@ textarea{min-height:92px;resize:vertical;line-height:1.5}
 .logobtns .ghost{min-height:42px;padding:6px 12px;line-height:1.25;justify-content:center;text-align:center}
 .herowa{background:#25d366}
 .qrbox{display:flex;justify-content:center;margin:4px 0 8px}
-#qr-cv{width:240px;height:240px;max-width:100%;background:#fff;border-radius:8px;image-rendering:pixelated}
+#qr-cv{width:min(100%,300px);height:auto;aspect-ratio:1080/1500;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 .qrurl{margin:0 0 12px;text-align:center;font-size:12px;color:var(--ink-2);word-break:break-all}
 .setgroup .lede{margin:4px 0 12px}
 .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -329,334 +329,130 @@ html[data-lang="lo"]{--body:'Noto Sans Lao','Noto Sans Thai',system-ui,sans-seri
 .qline{display:grid;grid-template-columns:minmax(0,1fr) 56px 104px 34px;gap:6px;margin-bottom:8px;align-items:center}
 .qline select,.qline input{min-height:44px;padding:6px 8px;font-size:15px}
 .qline .qx{min-height:34px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);cursor:pointer}
-
-
-/* brand header polish */
-.top{
-  backdrop-filter:saturate(1.2) blur(10px);
-  background:color-mix(in srgb, var(--bg) 88%, transparent);
-}
-.brandrow{gap:14px}
-.logo{
-  height:56px;max-width:108px;
-  border-radius:12px;padding:4px;
-  box-shadow:0 4px 14px rgba(13,33,31,.06);
-  border:1px solid rgba(14,111,104,.08);
-}
-h1{font:600 19px/1.3 var(--display);letter-spacing:-.01em}
-.viewsw{
-  max-width:340px;margin:0 auto 12px;
-  border-radius:999px;padding:3px;
-  box-shadow:0 1px 0 rgba(13,33,31,.03);
-}
-.viewsw a{padding:9px 12px;font-size:14px}
-.tabs{border-radius:12px;padding:3px}
-.tabs a{border-radius:9px;min-height:42px;font-weight:600}
-
-/* ===== Global-brand storefront polish ===== */
-.hero{
-  position:relative;
-  display:grid;
-  grid-template-columns:1fr auto;
-  align-items:center;
-  gap:8px 20px;
-  margin-top:16px;
-  padding:22px 22px 20px;
-  border-radius:22px;
-  overflow:hidden;
-  color:#0b1b2e;
-  border:1px solid rgba(14,111,104,.12);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(79,196,183,.18), transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, rgba(106,130,168,.14), transparent 50%),
-    linear-gradient(145deg, #f7fbfa 0%, #eef5f4 45%, #e8f0f6 100%);
-  box-shadow:0 18px 40px rgba(13,33,31,.06);
-}
-.hero::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(120deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%);
-  pointer-events:none;
-  opacity:.7;
-}
-.herologo{
-  grid-column:1 / -1;
-  height:72px;
-  width:min(180px,42%);
-  margin:0 0 4px;
-  background-color:#fff;
-  background-size:contain;
-  background-repeat:no-repeat;
-  background-position:left center;
-  border-radius:12px;
-  padding:6px 10px;
-  box-shadow:0 4px 14px rgba(13,33,31,.06);
-  border:1px solid rgba(14,111,104,.08);
-}
-.herotxt{position:relative;z-index:1;padding:0;min-width:0}
-.eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font:600 11px var(--mono);
-  letter-spacing:.16em;
-  text-transform:uppercase;
-  color:var(--accent);
-  padding:5px 12px;
-  border:1px solid rgba(14,111,104,.22);
-  border-radius:99px;
-  background:rgba(255,255,255,.75);
-  backdrop-filter:blur(6px);
-}
-.hero h2{
-  margin:12px 0 8px;
-  font:700 clamp(26px,5vw,34px)/1.12 var(--display);
-  letter-spacing:-.02em;
-  color:#0b1b2e;
-  text-wrap:balance;
-}
-.hero p{
-  margin:0;
-  max-width:36ch;
-  font-size:15px;
-  line-height:1.55;
-  color:#3a4f5c;
-}
-.herocam{
-  position:relative;
-  z-index:1;
-  flex:none;
-  width:min(132px,28vw);
-  height:min(132px,28vw);
-  margin:0;
-  filter:drop-shadow(0 14px 22px rgba(7,26,45,.28));
-}
-.herocta{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px 10px;
-  margin-top:16px;
-}
-.herobtn{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  min-height:42px;
-  padding:0 18px;
-  border-radius:99px;
-  background:linear-gradient(135deg,#ff8a2b,#ff6a00);
-  color:#fff;
-  font-weight:600;
-  font-size:14px;
-  text-decoration:none;
-  box-shadow:0 8px 18px rgba(255,106,0,.28);
-  transition:transform .15s, box-shadow .15s;
-}
-.herobtn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(255,106,0,.34)}
-.herowa{background:linear-gradient(135deg,#2ee06a,#1da851);box-shadow:0 8px 18px rgba(29,168,81,.28)}
-.herochat{font-size:13px;color:#3a4f5c;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.heroaddr{
-  font-size:13px;
-  color:#3a4f5c;
-  padding:6px 12px;
-  border-radius:99px;
-  background:rgba(255,255,255,.65);
-  border:1px solid rgba(14,111,104,.1);
-}
-@media (max-width:560px){
-  .hero{grid-template-columns:1fr;padding:18px 16px 16px}
-  .herocam{justify-self:end;margin-top:-8px}
-}
-
-/* trust strip under hero */
-.trustbar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:14px 0 2px;
-}
-.trustitem{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  min-height:36px;
-  padding:6px 12px;
-  border-radius:12px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  font-size:12.5px;
-  color:var(--ink-2);
-  font-weight:500;
-}
-.trustitem b{color:var(--ink);font-weight:600}
-.trustdot{
-  width:7px;height:7px;border-radius:50%;
-  background:var(--accent);flex:none;
-  box-shadow:0 0 0 3px var(--accent-soft);
-}
-
-/* chips / filters */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent)}
-.chips::-webkit-scrollbar{display:none}
-.chip{
-  flex:none;
-  min-height:40px;
-  padding:0 16px;
-  border:1px solid var(--line);
-  border-radius:99px;
-  background:var(--surface);
-  color:var(--ink);
-  font:500 14px var(--body);
-  cursor:pointer;
-  white-space:nowrap;
-  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
-}
-.chip b{font:600 12px var(--mono);color:var(--ink-2);margin-left:7px}
-.chip[aria-pressed="true"]{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:var(--accent-ink);
-  box-shadow:0 6px 16px rgba(14,111,104,.22);
-}
-.chip[aria-pressed="true"] b{color:inherit;opacity:.85}
-
-/* search */
-#view-models .search{
-  margin-top:12px;
-  border-radius:14px;
-  min-height:48px;
-  padding:12px 16px;
-  background:var(--surface);
-  border:1px solid var(--line);
-  box-shadow:0 1px 0 rgba(13,33,31,.03);
-}
-#view-models .search:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px var(--accent-soft);
-}
-
-/* column bar */
-.colbar{
-  display:flex;align-items:center;gap:10px;
-  margin-top:14px;color:var(--ink-2);font-size:13px;
-}
-.colbtn{
-  width:38px;height:38px;border-radius:12px;
-  border:1px solid var(--line);background:var(--surface);
-  color:var(--ink);font:600 14px var(--mono);cursor:pointer;
-  transition:background .15s,border-color .15s,color .15s;
-}
-.colbtn[aria-pressed="true"]{
-  background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
-}
-
-/* product grid polish */
-.sgrid{display:grid;gap:14px;margin-top:14px}
-.scard{
-  position:relative;
-  display:flex;flex-direction:column;min-width:0;
-  border:1px solid rgba(14,111,104,.1);
-  border-radius:18px;
-  background:var(--surface);
-  overflow:hidden;cursor:pointer;
-  transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, border-color .2s;
-  box-shadow:0 2px 8px rgba(13,33,31,.04);
-}
-.scard:hover{
-  transform:translateY(-4px);
-  border-color:rgba(14,111,104,.22);
-  box-shadow:0 18px 36px rgba(13,33,31,.12);
-}
-.scard.out{opacity:.55}
-.simg{
-  position:relative;
-  aspect-ratio:1/1;
-  background:
-    radial-gradient(80% 80% at 50% 30%, rgba(255,255,255,.9), transparent),
-    linear-gradient(160deg,var(--surface-2),var(--surface));
-  overflow:hidden;
-}
-.simg .pimg{border-radius:0;height:100%;aspect-ratio:auto;background:none}
-.simg img{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.scard:hover .simg img{transform:scale(1.04)}
-.stype{
-  position:absolute;left:10px;top:10px;
-  max-width:calc(100% - 100px);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  padding:4px 10px;border-radius:99px;
-  background:rgba(7,26,45,.78);color:#fff;
-  font-size:11px;font-weight:600;
-  backdrop-filter:blur(6px);
-}
-.sstockpill{position:absolute;right:10px;top:10px}
-.sbody{display:flex;flex-direction:column;gap:6px;padding:14px;min-width:0;flex:1}
-.sbrand{
-  font:600 11px var(--mono);
-  letter-spacing:.1em;
-  color:var(--accent);
-  text-transform:uppercase;
-}
-.sname{margin:0;font:700 16px/1.3 var(--display);overflow-wrap:anywhere;letter-spacing:-.01em}
-.schips{display:flex;flex-wrap:wrap;gap:5px}
-.schip{
-  padding:3px 9px;border-radius:8px;
-  background:var(--surface-2);font-size:11.5px;color:var(--ink-2);
-}
-.sprice{
-  margin-top:auto;padding-top:6px;
-  font:700 20px/1.2 var(--mono);color:var(--ink);
-  overflow-wrap:anywhere;
-}
-.sprice .palt{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-2)}
-.sfoot{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding-top:10px;margin-top:4px;
-  border-top:1px solid var(--line);
-  font-size:12.5px;color:var(--ink-2);
-}
-.sgo{
-  color:var(--accent);font-weight:600;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:2px;
-}
-.mstats{
-  font-size:13.5px;color:var(--ink-2);margin:10px 0 0;
-  padding:8px 0;
-}
-.section-label{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin:18px 0 0;
-}
-.section-label h3{
-  margin:0;font:600 15px/1.3 var(--display);color:var(--ink);
-  letter-spacing:-.01em;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) .hero,
-  :root[data-theme="dark"] .hero{
-    background:
-      radial-gradient(120% 90% at 100% 0%, rgba(79,196,183,.12), transparent 55%),
-      radial-gradient(90% 80% at 0% 100%, rgba(106,130,168,.1), transparent 50%),
-      linear-gradient(145deg, #12201e 0%, #152422 50%, #121c24 100%);
-    border-color:rgba(79,196,183,.15);
-    color:var(--ink);
-  }
-  :root:not([data-theme="light"]) .hero h2,
-  :root[data-theme="dark"] .hero h2{color:var(--ink)}
-  :root:not([data-theme="light"]) .hero p,
-  :root[data-theme="dark"] .hero p,
-  :root:not([data-theme="light"]) .herochat,
-  :root[data-theme="dark"] .herochat,
-  :root:not([data-theme="light"]) .heroaddr,
-  :root[data-theme="dark"] .heroaddr{color:var(--ink-2)}
-  :root:not([data-theme="light"]) .heroaddr,
-  :root[data-theme="dark"] .heroaddr{background:rgba(255,255,255,.04);border-color:var(--line)}
-  :root:not([data-theme="light"]) .herologo,
-  :root[data-theme="dark"] .herologo{background-color:rgba(255,255,255,.06);border-color:var(--line)}
-}
-
+/* ===== storefront v2 (global-brand look) ===== */
+.store{--brand:#FF7A1F;--brand-d:#E8620A;--navy:#0B0C2B;--indigo:#3B34D1}
+.top{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.store .hero{position:relative;display:block;margin-top:14px;padding:14px;border:0;border-radius:26px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,122,31,.30),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(59,52,209,.50),transparent 60%),linear-gradient(160deg,#0B0C2B,#15174f 60%,#0B0C2B);
+  box-shadow:0 22px 44px -22px rgba(11,12,43,.75)}
+.store .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.store .herologo{position:relative;z-index:1;flex:none;height:92px;margin:0;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.hero-body{position:relative;z-index:1;display:flex;align-items:flex-end;gap:6px;margin-top:20px}
+.store .herotxt{padding:0;flex:1;min-width:0}
+.store .eyebrow{color:#ffd9bd;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.store .hero h2{margin:12px 0 8px;font:700 clamp(32px,9.5vw,46px)/1.04 var(--display);letter-spacing:-.01em;color:#fff}
+.store .hero p{max-width:26ch;font-size:15px;line-height:1.55;color:rgba(255,255,255,.8)}
+.store .herocam{width:118px;height:118px;margin:0 0 6px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5)) drop-shadow(0 0 30px rgba(120,130,255,.35))}
+.store .herocta{display:block;margin-top:20px}
+.herolabel{font-size:13px;color:rgba(255,255,255,.78);margin-bottom:8px}
+.herobtns{display:flex;flex-wrap:wrap;gap:10px}
+.store .herobtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:14px;font:600 15px var(--body);color:#fff;text-decoration:none;cursor:pointer;
+  background:linear-gradient(180deg,#ff8a33,#ff6a0f);box-shadow:0 10px 22px -8px rgba(255,106,15,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,filter .15s}
+.store .herobtn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.store .herobtn:active{transform:scale(.98)}
+.store .herowa{background:linear-gradient(180deg,#2fe07a,#17b85b);box-shadow:0 10px 22px -8px rgba(23,184,91,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.store .heroghost{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.heroinfo{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:rgba(255,255,255,.72)}
+.trust{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trust li{display:flex;flex-direction:column;gap:6px;padding:12px 11px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.trust b,.trust span{display:block}
+.store .sortsel{flex-direction:row;align-items:center}
+.trust svg{width:22px;height:22px;color:var(--brand);flex:none}
+.trust b{font:600 13px/1.25 var(--display)}
+.trust span{font-size:11.5px;line-height:1.4;color:var(--ink-2)}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 12px}
+.shead h3{margin:0;font:700 22px/1.2 var(--display);letter-spacing:-.01em}
+.shead .mstats{margin:0;font-size:12.5px;text-align:right}
+.searchbox{position:relative}
+.searchbox>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--ink-2);pointer-events:none}
+.store .search{margin:0;min-height:52px;padding:0 44px 0 44px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(10,15,40,.05)}
+.store .search:focus{outline:3px solid color-mix(in srgb,var(--brand) 30%,transparent);outline-offset:0;border-color:var(--brand)}
+.store .search::-webkit-search-cancel-button{display:none}
+#m-qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--ink-2);font-size:22px;line-height:1;cursor:pointer;border-radius:50%}
+.store .chips{margin:0 -16px;padding:14px 16px 6px}
+.store .chip{min-height:40px;border-radius:999px;transition:background .2s,color .2s,border-color .2s}
+.store .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.toolrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sortsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.sortsel select{width:auto;min-height:40px;padding:6px 12px;border-radius:12px;background:var(--surface);font-size:14px}
+.store .colbar{margin:0}
+.store .colbtn{width:34px;height:34px;border-radius:10px;font-size:13px}
+.store .colbtn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.store .sgrid{margin-top:14px;gap:14px}
+.store .scard{border-radius:20px;box-shadow:0 1px 2px rgba(10,15,40,.05);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),10)*50ms)}
+.store .scard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--brand) 55%,var(--line));box-shadow:0 20px 38px -18px rgba(10,15,60,.4)}
+.store .simg{background:radial-gradient(90% 80% at 50% 30%,#fff,#eceef7)}
+.store .simg .pimg img{padding:9%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.store .scard:hover .simg img{transform:scale(1.06)}
+.store .stype{background:rgba(255,255,255,.82);color:#0B0C2B;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sstockpill .pill{display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.sstockpill .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.store .sbrand{color:var(--brand)}
+.store .sname{font:600 15.5px/1.3 var(--display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.store .sprice{font:700 20px/1.15 var(--display);letter-spacing:-.01em}
+.store .sprice .palt{margin-top:3px}
+.store .sfoot{border-top:1px solid var(--line);border-style:solid none none}
+.store .sgo{display:inline-flex;align-items:center;padding:5px 11px;border-radius:99px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand-d);font-weight:600}
+.store .scard.out{opacity:1}
+.store .scard.out .simg{filter:grayscale(1);opacity:.55}
+.store .scard.out .sprice{color:var(--ink-2)}
+.skel{border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden}
+.skel i{display:block;background:linear-gradient(90deg,var(--surface-2) 25%,color-mix(in srgb,var(--surface-2) 55%,var(--surface)) 50%,var(--surface-2) 75%);background-size:200% 100%;animation:shimmer 1.3s linear infinite}
+.skel .k1{aspect-ratio:1/1}.skel .k2{height:14px;margin:14px 12px 8px;border-radius:7px;width:70%}.skel .k3{height:18px;margin:0 12px 16px;border-radius:7px;width:45%}
+.mfoot{margin-top:36px;padding:24px 18px;border-radius:26px;background:radial-gradient(100% 90% at 100% 0%,rgba(255,122,31,.22),transparent 55%),linear-gradient(160deg,#0B0C2B,#15174f);color:#fff;display:grid;gap:16px}
+.mfoot .fb{display:flex;align-items:center;gap:12px}
+.mfoot img{height:48px;width:auto;max-width:84px;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex:none}
+.mfoot .fname{font:700 18px/1.2 var(--display)}
+.mfoot .ftag{margin-top:2px;font-size:13px;color:rgba(255,255,255,.7)}
+.mfoot .flinks{display:flex;flex-wrap:wrap;gap:8px}
+.mfoot .flinks a{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.mfoot .finfo{display:grid;gap:2px;font-size:13px;color:rgba(255,255,255,.75)}
+.mfoot .fcopy{padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:rgba(255,255,255,.55)}
+.dtcta{display:flex;gap:8px;margin:12px 0}
+.dtcta a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;color:#fff;font-weight:600;text-decoration:none}
+.dtcta .c-call{background:linear-gradient(180deg,#ff8a33,#ff6a0f)}
+.dtcta .c-wa{background:linear-gradient(180deg,#2fe07a,#17b85b)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .store .simg{background:radial-gradient(90% 80% at 50% 30%,#22312f,#162120)}}
+:root[data-theme="dark"] .store .simg{background:radial-gradient(90% 80% at 50% 30%,#22312f,#162120)}
+.fnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-width:440px;margin:0 auto 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+.fnav[hidden],.mfoot[hidden],#lb[hidden]{display:none}
+.fnav a{text-align:center;padding:10px 6px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14.5px}
+.fnav a[aria-current=page]{background:#0B0C2B;color:#fff}
+.shead a.more{font-size:13.5px;font-weight:600;color:#E8620A;text-decoration:none;white-space:nowrap}
+.rvlist{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.rvcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(10,15,40,.05)}
+.rvph{display:grid;gap:3px;grid-template-columns:1fr 1fr}
+.rvph.n1{grid-template-columns:1fr}
+.rvph.n3 button:first-child{grid-column:1/-1}
+.rvph button{position:relative;display:block;padding:0;border:0;background:var(--surface-2);cursor:zoom-in;aspect-ratio:4/3;overflow:hidden}
+.rvph.n1 button{aspect-ratio:16/10}
+.rvph img{width:100%;height:100%;object-fit:cover;display:block}
+.rvph .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font:700 24px var(--display)}
+.rvbody{padding:14px 16px 16px}
+.rvbody h4{margin:0;font:600 17px/1.3 var(--display)}
+.rvmeta{margin-top:4px;font-size:12.5px;color:var(--ink-2)}
+.rvbody p{margin:10px 0 0;font-size:14.5px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.rvcard.compact .rvbody p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(5,8,20,.93);display:flex;align-items:center;justify-content:center}
+#lb img{max-width:96vw;max-height:82vh;object-fit:contain;border-radius:8px}
+#lb button{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;width:46px;height:46px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
+#lb .x{top:14px;right:14px}#lb .p{left:10px;top:50%;margin-top:-23px}#lb .n{right:10px;top:50%;margin-top:-23px}
+#lb .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:13px}
+.rvthumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rvthumb{position:relative;width:84px;height:84px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface-2)}
+.rvthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.rvthumb button{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.rvrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.rvrow:first-of-type{border-top:0}
+.rvrow img,.rvrow .noimg{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none;background:var(--surface-2)}
+.rvrow .t{flex:1;min-width:0}.rvrow .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvrow .t span{font-size:12.5px;color:var(--ink-2)}
+.rvrow .ghost{min-height:38px;padding:0 12px}
+@media (min-width:720px){.rvlist{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.store .scard,.skel i{animation:none}.store .scard,.store .simg .pimg img{transition:none}}
+@media (min-width:720px){body[data-view=models] .wrap,body[data-view=home] .wrap,body[data-view=reviews] .wrap{max-width:1180px}.store .sgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:18px}.store .sgrid .schips{display:flex}.store .sgrid .sbrand,.store .sgrid .palt{display:block}.store .sgrid .sgo{display:inline-flex}.store .sgrid .sfoot{display:flex}.store .sgrid .stype,.store .sgrid .sstockpill{display:block}.store .sgrid .sstockpill{display:block}.store .colbar{display:none}.store .sgrid .sname{font-size:16px!important}.store .sgrid .sprice{font-size:20px!important}.store .hero{padding:26px 30px}.store .hero h2{font-size:52px}.store .hero p{max-width:34ch;font-size:16px}.store .hero-body{margin-top:26px}.store .herocam{margin-right:20px}.store .hero{padding:22px}.store .herocam{width:190px;height:190px}.store .herologo{height:110px;max-width:360px}.trust li{flex-direction:row;align-items:flex-start;gap:12px}}
 </style>
 
 <div class="wrap">
@@ -677,11 +473,13 @@ h1{font:600 19px/1.3 var(--display);letter-spacing:-.01em}
       </div>
       <a id="modebtn" class="ghost modebtn" href="#summary">ล็อกอิน</a>
     </div>
-    <div id="viewsw" class="viewsw" role="group" hidden><a href="#models" data-v="front">หน้าบ้าน</a><a href="#summary" data-v="back">หลังบ้าน</a></div>
+    <div id="viewsw" class="viewsw" role="group" hidden><a href="#home" data-v="front">หน้าบ้าน</a><a href="#summary" data-v="back">หลังบ้าน</a></div>
+    <nav id="fnav" class="fnav" aria-label="เมนูหน้าร้าน" hidden></nav>
     <nav id="tabs" class="tabs" aria-label="เมนูหลัก" hidden>
       <a href="#summary" data-tab="summary">สรุป</a>
       <a href="#receive" data-tab="receive">รับเข้า</a>
       <a href="#sales" data-tab="sales">ขายออก</a>
+      <a href="#rvadmin" data-tab="rvadmin" id="tab-rv" data-nt>รีวิว</a>
       <a href="#settings" data-tab="settings">ตั้งค่า</a>
     </nav>
   </header>
@@ -795,19 +593,20 @@ h1{font:600 19px/1.3 var(--display);letter-spacing:-.01em}
           <label class="full" id="login-pw2-wrap" hidden>ยืนยันรหัสผ่าน<input id="login-pw2" type="password" autocomplete="new-password"></label>
         </div>
         <p id="login-msg" class="msg" role="alert" hidden></p>
-        <div class="formfoot"><button class="btn" type="submit" id="login-btn" hidden>ล็อกอิน</button><a class="ghost" href="#models">กลับหน้าบ้าน</a><button class="ghost" type="button" data-act="recheck">ตรวจสอบอีกครั้ง</button></div>
+        <div class="formfoot"><button class="btn" type="submit" id="login-btn" hidden>ล็อกอิน</button><a class="ghost" href="#home">กลับหน้าบ้าน</a><button class="ghost" type="button" data-act="recheck">ตรวจสอบอีกครั้ง</button></div>
       </form>
     </section>
-    <section id="view-models" aria-label="รุ่นสินค้า" hidden>
+    <section id="view-home" class="store" aria-label="หน้าหลัก" hidden>
       <div class="hero">
         <div class="herologo" id="herologo" role="img" aria-label="TK STORE"></div>
-        <div class="herotxt">
-          <span class="eyebrow" data-nt>TK STORE · CCTV</span>
-          <h2>กล้องวงจรปิด</h2>
-          <p>เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น — คุณภาพชัดเจน ติดตั้งง่าย ดูแลหลังการขาย</p>
-          <div id="hero-contact" class="herocta"></div>
-        </div>
-        <svg class="herocam" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <div class="hero-body">
+          <div class="herotxt">
+            <span class="eyebrow" data-nt>TK STORE · CCTV</span>
+            <h2>กล้องวงจรปิด</h2>
+            <p>เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น</p>
+            <div id="hero-contact" class="herocta"></div>
+          </div>
+          <svg class="herocam" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
           <defs><radialGradient id="lens" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#7fd6e6"/><stop offset=".35" stop-color="#1c6fa0"/><stop offset=".75" stop-color="#0a2542"/><stop offset="1" stop-color="#061425"/></radialGradient>
           <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5d72"/><stop offset="1" stop-color="#16263a"/></linearGradient></defs>
           <path d="M20 62 Q100 8 180 62 L180 78 Q100 40 20 78Z" fill="#2c3e52"/>
@@ -819,22 +618,62 @@ h1{font:600 19px/1.3 var(--display);letter-spacing:-.01em}
           <ellipse cx="84" cy="94" rx="10" ry="6" fill="#fff" fill-opacity=".55" transform="rotate(-30 84 94)"/>
           <circle class="rec" cx="162" cy="86" r="5" fill="#ff4d4f"/>
         </svg>
+        </div>
       </div>
-      
-      <div class="trustbar" aria-label="จุดเด่น">
-        <span class="trustitem"><span class="trustdot" aria-hidden="true"></span><b>สต็อกจริง</b> ดูคงเหลือได้ทันที</span>
-        <span class="trustitem"><span class="trustdot" aria-hidden="true"></span><b>ราคาชัดเจน</b> บาท / กีบ</span>
-        <span class="trustitem"><span class="trustdot" aria-hidden="true"></span><b>ติดต่อง่าย</b> โทร · WhatsApp</span>
+      <ul class="trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/></svg><div><b>ราคาชัดเจน</b><span>แสดงราคาทุกรุ่น ทั้งกีบและบาท</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><div><b>เช็กสต็อกจริง</b><span>จำนวนคงเหลืออัปเดตตามที่ขายจริง</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><div><b>ทักได้ทันที</b><span>โทรหรือแชต WhatsApp ได้เลย</span></div></li>
+      </ul>
+      <div id="h-featsec">
+        <div class="shead"><h3>สินค้าแนะนำ</h3><a class="more" href="#models">ดูทั้งหมด ›</a></div>
+        <div id="h-feat"></div>
       </div>
+      <div id="h-revsec" hidden>
+        <div class="shead"><h3>รีวิวการติดตั้งล่าสุด</h3><a class="more" href="#reviews">ดูทั้งหมด ›</a></div>
+        <div id="h-rev"></div>
+      </div>
+    </section>
 
+    <section id="view-reviews" class="store" aria-label="รีวิวการติดตั้ง" hidden>
+      <div class="shead"><h3>รีวิวการติดตั้งของเรา</h3><p id="rv-stats" class="mstats" data-nt></p></div>
+      <p class="lede" style="margin:0 0 14px">ผลงานติดตั้งกล้องวงจรปิดจากหน้างานจริง</p>
+      <div id="rv-list"></div>
+    </section>
+
+    <section id="view-models" class="store" aria-label="รุ่นสินค้า" hidden>
+      <div class="shead" id="m-top"><h3>สินค้าทั้งหมด</h3><p id="m-stats" class="mstats"></p></div>
+      <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="m-q" class="search" type="search" placeholder="ค้นหารุ่น" autocomplete="off" aria-label="ค้นหารุ่น"><button id="m-qx" type="button" aria-label="ล้างคำค้น" hidden>×</button></div>
       <div id="m-chips" class="chips" role="group" aria-label="ชนิด"></div>
-      <input id="m-q" class="search" type="search" placeholder="ค้นหารุ่น" autocomplete="off" aria-label="ค้นหารุ่น">
-      <div class="colbar" role="group" aria-label="ต่อแถว">
+      <div class="toolrow">
+        <label class="sortsel"><span>เรียงตาม</span><select id="m-sort" aria-label="เรียงตาม"><option value="name">ชื่อรุ่น</option><option value="pl">ราคา: ต่ำไปสูง</option><option value="ph">ราคา: สูงไปต่ำ</option><option value="stock">มีของก่อน</option></select></label>
+        <div class="colbar" role="group" aria-label="ต่อแถว">
         <span class="collab">ต่อแถว</span>
         <div id="m-cols" class="colbtns" data-nt><button type="button" class="colbtn" data-act="cols" data-n="2">2</button><button type="button" class="colbtn" data-act="cols" data-n="3">3</button><button type="button" class="colbtn" data-act="cols" data-n="4">4</button><button type="button" class="colbtn" data-act="cols" data-n="5">5</button><button type="button" class="colbtn" data-act="cols" data-n="6">6</button></div>
       </div>
-      <p id="m-stats" class="mstats"></p>
+      </div>
       <div id="m-list"></div>
+    </section>
+
+    <section id="view-rvadmin" aria-label="รีวิวการติดตั้ง" hidden>
+      <h2>รีวิวการติดตั้ง</h2>
+      <form id="f-rv" class="panel setgroup" novalidate>
+        <h3 id="rv-formh" data-nt>เพิ่มรีวิวใหม่</h3>
+        <p class="lede">เพิ่มรีวิวพร้อมรูป แล้วจะแสดงที่หน้าร้านทันที</p>
+        <div class="fields">
+          <label class="full">หัวข้อรีวิว<input id="rv-title" autocomplete="off" placeholder="เช่น ติดตั้งกล้อง 4 ตัว ที่ร้านอาหาร"></label>
+          <label>สถานที่ติดตั้ง (ไม่บังคับ)<input id="rv-place" autocomplete="off" placeholder="เช่น ร้านอาหาร ในเมืองเวียงจันทน์"></label>
+          <label>วันที่ติดตั้ง<input id="rv-date" type="date"></label>
+          <label class="full">รายละเอียดรีวิว<textarea id="rv-text" rows="5" placeholder="เล่าการติดตั้ง อุปกรณ์ที่ใช้ และความพึงพอใจของลูกค้า"></textarea></label>
+          <div class="full"><span class="flab">รูปภาพ (สูงสุด 6 รูป)</span>
+            <div class="photorow"><label class="photobtn"><input id="rv-photo-cam" class="vh" type="file" accept="image/*" capture="environment"><span>ถ่ายรูป</span></label><label class="photobtn"><input id="rv-photo" class="vh" type="file" accept="image/*" multiple><span>เลือกจากแกลเลอรี</span></label></div>
+            <div id="rv-thumbs" class="rvthumbs"></div>
+          </div>
+        </div>
+        <p id="rv-msg" class="msg" role="alert" hidden></p>
+        <div class="formfoot"><button class="btn" type="submit" id="rv-save">บันทึกรีวิว</button><button class="ghost" type="button" id="rv-cancel" data-act="rvcancel" hidden>ยกเลิกการแก้ไข</button></div>
+      </form>
+      <div class="panel setgroup"><h3>รีวิวทั้งหมด</h3><div id="rv-admin-list"></div></div>
     </section>
 
     <section id="view-settings" aria-label="ตั้งค่า" hidden>
@@ -851,11 +690,11 @@ h1{font:600 19px/1.3 var(--display);letter-spacing:-.01em}
         <div class="formfoot"><button class="btn" type="submit">เปลี่ยนรหัสผ่าน</button></div>
       </form>
       <div class="panel setgroup" id="qr-panel">
-        <h3>QR code หน้าร้าน</h3>
-        <p class="lede">ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน</p>
-        <div class="qrbox"><canvas id="qr-cv" width="300" height="300" aria-label="QR code"></canvas></div>
+        <h3>โปสเตอร์ QR code หน้าร้าน</h3>
+        <p class="lede">ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน มีโลโก้และชื่อร้าน ข้อความในรูปเปลี่ยนตามภาษาที่เลือก</p>
+        <div class="qrbox"><canvas id="qr-cv" width="1080" height="1500" aria-label="QR code"></canvas></div>
         <p id="qr-url" class="qrurl" data-nt></p>
-        <div class="btnlist"><button id="qr-save" type="button" class="btn">บันทึก QR code ลงเครื่อง</button><button id="qr-copy" type="button" class="ghost">คัดลอกลิงก์</button></div>
+        <div class="btnlist"><button id="qr-save" type="button" class="btn">บันทึกโปสเตอร์ลงเครื่อง</button><button id="qr-plain" type="button" class="ghost">บันทึกเฉพาะ QR</button><button id="qr-copy" type="button" class="ghost">คัดลอกลิงก์</button></div>
       </div>
       <div class="panel setgroup">
         <h3>ภาษา</h3>
@@ -908,8 +747,11 @@ h1{font:600 19px/1.3 var(--display);letter-spacing:-.01em}
         <input id="rate" type="number" value="650">
       </div>
     </section>
+    <footer id="m-foot" class="mfoot" hidden></footer>
   </main>
 </div>
+
+<div id="lb" hidden role="dialog" aria-modal="true"><img alt=""><button type="button" class="x" aria-label="Close">×</button><button type="button" class="p" aria-label="Previous">‹</button><button type="button" class="n" aria-label="Next">›</button><div class="c"></div></div>
 
 <div id="ov" class="calwrap" hidden>
   <div class="calback" data-ov="close"></div>
@@ -936,8 +778,8 @@ if(LANG!=='en'&&LANG!=='lo')LANG='th';
 var NM={"th": {"M": ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"], "m": ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."], "w": ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"]}, "en": {"M": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "m": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "w": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]}, "lo": {"M": ["ມັງກອນ", "ກຸມພາ", "ມີນາ", "ເມສາ", "ພຶດສະພາ", "ມິຖຸນາ", "ກໍລະກົດ", "ສິງຫາ", "ກັນຍາ", "ຕຸລາ", "ພະຈິກ", "ທັນວາ"], "m": ["ມ.ກ.", "ກ.ພ.", "ມ.ນ.", "ມ.ສ.", "ພ.ພ.", "ມິ.ຖ.", "ກ.ລ.", "ສ.ຫ.", "ກ.ຍ.", "ຕ.ລ.", "ພ.ຈ.", "ທ.ວ."], "w": ["ອາ", "ຈ", "ອຄ", "ພ", "ພຫ", "ສກ", "ສ"]}};
 function applyNames(){MONTHS=NM[LANG].M;MON_S=NM[LANG].m;WK=NM[LANG].w;}
 applyNames();
-var VIEWS=['models','summary','receive','sales','settings','login'];
-var BACK=['summary','receive','sales','settings'];
+var VIEWS=['home','models','reviews','summary','receive','sales','settings','rvadmin','login'];
+var BACK=['summary','receive','sales','settings','rvadmin'];
 var CUR=['₭','฿'];
 var LOW=3;
 var CAM='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="19" r="4.5" fill="currentColor"/><path d="M12 41h24M24 30v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -1139,11 +981,11 @@ function renderSales(){
 function specChips(sp){
   return (sp||'').split(/[,;·|\/]+|\s{1,}/).map(function(x){return x.trim();}).filter(Boolean).slice(0,4).map(function(x){return '<span class="schip">'+esc(x)+'</span>';}).join('');
 }
-function scard(o){
+function scard(o,i){
   var pr='<div class="sprice">'+(o.priceRaw>0?esc(moneyIn(o.priceRaw,o.priceCur)):'—');
   if(o.priceRaw>0){var oc=o.priceCur==='₭'?'฿':'₭',alt=o.priceAlt>0?o.priceAlt:(o.priceCur==='₭'?o.priceRaw/S.rate:o.priceRaw*S.rate);pr+='<span class="palt">'+(o.priceAlt>0&&!o.altEst?'':'≈ ')+esc(moneyIn(alt,oc))+'</span>';}
   pr+='</div>';
-  return '<article class="scard'+(o.stock<=0?' out':'')+'" data-act="detail" data-key="'+esc(o.key)+'">'+
+  return '<article class="scard'+(o.stock<=0?' out':'')+'" style="--i:'+(i||0)+'" data-act="detail" data-key="'+esc(o.key)+'">'+
     '<div class="simg"><span class="pimg">'+imgHTML(o.imageId)+'</span>'+(o.type?'<span class="stype">'+esc(o.type)+'</span>':'')+'<span class="sstockpill">'+stockPill(o.stock)+'</span></div>'+
     '<div class="sbody">'+(o.brand?'<div class="sbrand">'+esc(o.brand)+'</div>':'')+'<h4 class="sname">'+esc(o.name)+'</h4>'+
     (o.spec?'<div class="schips">'+specChips(o.spec)+'</div>':'')+pr+
@@ -1154,7 +996,8 @@ if(COLS<2||COLS>6)COLS=2;
 function renderModels(){
   var all=D.models,q=key(S.q);
   document.querySelectorAll('#m-cols .colbtn').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===COLS));});
-  renderHeroContact();
+  renderHeroContact();renderFooter();
+  $('m-sort').value=S.sort||'name';$('m-qx').hidden=!S.q;
   var sumStock=0;
   all.forEach(function(o){if(o.stock>0)sumStock+=o.stock;});
   var counts={};all.forEach(function(o){if(o.type)counts[o.type]=(counts[o.type]||0)+1;});
@@ -1162,11 +1005,13 @@ function renderModels(){
   if(S.typeF&&!counts[S.typeF])S.typeF='';
   $('m-chips').innerHTML=types.length>1?'<button type="button" class="chip" data-act="chip" data-type="" aria-pressed="'+(!S.typeF)+'">ทั้งหมด<b>'+all.length+'</b></button>'+types.map(function(t){return '<button type="button" class="chip" data-act="chip" data-type="'+esc(t)+'" aria-pressed="'+(S.typeF===t)+'">'+esc(t)+'<b>'+counts[t]+'</b></button>';}).join(''):'';
   var list=all.filter(function(o){return (!S.typeF||o.type===S.typeF)&&(!q||o.key.indexOf(q)>=0||key(o.type).indexOf(q)>=0||key(o.spec).indexOf(q)>=0||key(o.brand).indexOf(q)>=0);});
+  var sk=S.sort||'name';if(sk!=='name'){var pv=function(o){return o.priceRaw>0?(o.priceCur==='₭'?o.priceRaw:o.priceRaw*S.rate):null;};list=list.slice().sort(function(a,b){if(sk==='stock')return ((b.stock>0)-(a.stock>0))||a.name.localeCompare(b.name,'th');var x=pv(a),y=pv(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return sk==='pl'?x-y:y-x;});}
   $('m-stats').textContent=all.length?list.length+' รุ่น · คงเหลือรวม '+qf(sumStock)+' เครื่อง':'';
   var box=$('m-list');
+  if(!S.loaded){var sks='';for(var si=0;si<COLS*2;si++)sks+='<div class="skel"><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>';box.innerHTML='<div class="sgrid c'+COLS+'" style="grid-template-columns:repeat('+COLS+',minmax(0,1fr))">'+sks+'</div>';return;}
   if(!all.length){box.innerHTML='<p class="panel empty">'+(S.loaded?(S.staff?'ยังไม่มีรุ่นสินค้า <a href="#receive">เพิ่มที่หน้ารับเข้า</a> แล้วรุ่นจะขึ้นที่นี่พร้อมรูปและราคา':'ยังไม่มีรุ่นสินค้า'):'กำลังโหลดข้อมูล…')+'</p>';return;}
   if(!list.length){box.innerHTML='<p class="panel empty">ไม่พบรุ่นที่ตรงกับคำค้น</p>';return;}
-  box.innerHTML='<div class="sgrid c'+COLS+'" style="grid-template-columns:repeat('+COLS+',minmax(0,1fr))">'+list.map(scard).join('')+'</div>';
+  box.innerHTML='<div class="sgrid c'+COLS+'" style="grid-template-columns:repeat('+COLS+',minmax(0,1fr))">'+list.map(function(o,i){return scard(o,i);}).join('')+'</div>';
 }
 
 /* ---------- pick grids and forms ---------- */
@@ -1275,32 +1120,35 @@ function renderBanner(){
 function renderAll(){
   D=S.staff?compute():fromCatalog();
   renderBrand();
-  renderBanner();renderSummary();renderReceive();renderSales();renderModels();renderForms();
+  renderBanner();renderSummary();renderReceive();renderSales();renderModels();renderHome();renderReviews();renderRvAdmin();renderFnav();renderForms();
   if(DT.open)renderDetail(DT.key);
   if(S.staff)syncCatalog();
+  renderShopQR();
 }
 
 function route(first){
   var h=location.hash.slice(1);
-  var want=(VIEWS.indexOf(h)>=0&&h!=='login')?h:'models';
+  var want=(VIEWS.indexOf(h)>=0&&h!=='login')?h:'home';
   var isBack=BACK.indexOf(want)>=0;
   var open=S.staff&&S.unlocked;
   var v=(isBack&&!open)?'login':want;
   var changed=v!==S.view;
-  S.view=v;
+  S.view=v;document.body.setAttribute('data-view',v);
   VIEWS.forEach(function(n){$('view-'+n).hidden=n!==v;});
   var inBack=isBack&&open;
   var vs=$('viewsw');vs.hidden=!open;
   vs.querySelectorAll('a').forEach(function(a){if((a.dataset.v==='back')===inBack)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
   $('tabs').hidden=!inBack;
+  var front=(v==='home'||v==='models'||v==='reviews');
+  $('fnav').hidden=!front;$('m-foot').hidden=!front;renderFnav();
   var mb=$('modebtn');
-  if(inBack){mb.textContent='ออกจากระบบ';mb.setAttribute('href','#models');mb.dataset.lock='1';}
-  else if(v==='login'){mb.textContent='หน้าบ้าน';mb.setAttribute('href','#models');delete mb.dataset.lock;}
-  else if(open){mb.textContent='ออกจากระบบ';mb.setAttribute('href','#models');mb.dataset.lock='1';}
+  if(inBack){mb.textContent='ออกจากระบบ';mb.setAttribute('href','#home');mb.dataset.lock='1';}
+  else if(v==='login'){mb.textContent='หน้าบ้าน';mb.setAttribute('href','#home');delete mb.dataset.lock;}
+  else if(open){mb.textContent='ออกจากระบบ';mb.setAttribute('href','#home');mb.dataset.lock='1';}
   else{mb.textContent='ล็อกอิน';mb.setAttribute('href','#summary');delete mb.dataset.lock;}
   if(v==='login')renderLogin();
   document.querySelectorAll('.tabs a').forEach(function(a){if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  if(changed&&!first){closeCal(true);closeDetail(true);ovClose(true);window.scrollTo(0,0);}
+  if(changed&&!first){closeCal(true);closeDetail(true);ovClose(true);lbClose();window.scrollTo(0,0);}
 }
 
 function toast(msg,err){
@@ -1379,6 +1227,8 @@ function renderDetail(k){
     '<div><dt>คงเหลือ</dt><dd>'+qf(o.stock)+' เครื่อง</dd></div>'+
     '</dl>'+
     (o.detail?'<p class="dtnote">'+esc(o.detail)+'</p>':'');
+  var csh=curShop(),cph=csh.phone||DEFAULT_PHONE,cwa=waDigits(csh.wa),wmsg=(LANG==='lo'?'ສົນໃຈສິນຄ້າ: ':LANG==='en'?'I am interested in: ':'สนใจสินค้า: ')+o.name;
+  h+='<div class="dtcta"><a class="c-call" href="tel:'+esc(cph.replace(/[^0-9+]/g,''))+'" data-nt>'+ICO_PH+'โทรสอบถาม</a>'+(cwa?'<a class="c-wa" href="https://wa.me/'+cwa+'?text='+encodeURIComponent(wmsg)+'" target="_blank" rel="noopener" data-nt>'+ICO_WA+'WhatsApp</a>':'')+'</div>';
   h+='<div class="dtfoot"><button class="ghost" data-dt="close">ปิด</button></div>';
   $('dt-sheet').innerHTML=h;
 }
@@ -1419,6 +1269,11 @@ document.addEventListener('click',async function(e){
   else if(a==='next'){S.day='';S.month=shiftMonth(S.month,1);renderAll();}
   else if(a==='now'){S.day='';S.month=today().slice(0,7);renderAll();}
   else if(a==='detail'){openDetail(b.dataset.key);}
+  else if(a==='rvzoom'){lbOpen(b.dataset.rid,+b.dataset.i);}
+  else if(a==='rvimgdel'){if(staffOn()){S.rvDraft.imgs.splice(+b.dataset.i,1);renderRvAdmin();}}
+  else if(a==='rvedit'){rvEdit(b.dataset.id);}
+  else if(a==='rvdel'){rvDel(b.dataset.id);}
+  else if(a==='rvcancel'){resetRv();}
   else if(a==='pickmonth'){openCal({kind:'dayview',value:S.day||(S.month+'-01'),sel:S.day||'',marks:dayMarks(),onPick:function(v){if(v.length===10){S.day=v;S.month=v.slice(0,7);}else{S.day='';S.month=v;}renderAll();}});}
   else if(a==='clearday'){S.day='';renderAll();}
   else if(a==='opendate'){var fid=b.id;openCal({kind:'day',value:getDate(fid)||today(),onPick:function(iso){setDateField(fid,iso);}});}
@@ -1465,6 +1320,8 @@ $('rate').addEventListener('change',async function(){
   try{await S.db.doc('settings/config').set({currency:S.currency,rate:v});}catch(err){writeErr(err);}
 });
 $('m-q').addEventListener('input',function(){S.q=this.value;renderModels();});
+$('m-qx').addEventListener('click',function(){S.q='';$('m-q').value='';renderModels();$('m-q').focus();});
+$('m-sort').addEventListener('change',function(){S.sort=this.value;renderModels();});
 
 async function resizeImage(file){
   var bmp;
@@ -1606,19 +1463,20 @@ function ghErrText(e){
   return 'เชื่อมต่อ GitHub ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่';
 }
 
-var PRIV_PATH='data/private.enc.json',CAT_PATH='data/catalog.json',CFG_PATH='data/config.json';
+var PRIV_PATH='data/private.enc.json',CAT_PATH='data/catalog.json',CFG_PATH='data/config.json',REV_PATH='data/reviews.json';
 function clone(o){return JSON.parse(JSON.stringify(o));}
 
 /* In-memory store with the same surface the page already used (collection/doc/onSnapshot/add/set/update/delete);
    every change is applied locally at once and written to GitHub in the background. */
-function makeStore(priv,cat,privSha,catSha){
-  var data={receipts:priv.receipts||{},sales:priv.sales||{},settings:priv.settings||{},catalog:cat||{}};
+function makeStore(priv,cat,privSha,catSha,rev,revSha){
+  var data={receipts:priv.receipts||{},sales:priv.sales||{},settings:priv.settings||{},catalog:cat||{},reviews:rev||{}};
   var files={
     priv:{path:PRIV_PATH,cols:['receipts','sales','settings'],sha:privSha||'',ops:[]},
-    cat:{path:CAT_PATH,cols:['catalog'],sha:catSha||'',ops:[]}
+    cat:{path:CAT_PATH,cols:['catalog'],sha:catSha||'',ops:[]},
+    rev:{path:REV_PATH,cols:['reviews'],sha:revSha||'',ops:[]}
   };
   var subs=[],qcols={},qt=null,timer=null,chain=Promise.resolve(),self={},status='idle';
-  function fileOf(col){return col==='catalog'?files.cat:files.priv;}
+  function fileOf(col){return col==='catalog'?files.cat:col==='reviews'?files.rev:files.priv;}
   function setStatus(s,err){status=s;if(self.onStatus)self.onStatus(s,err);}
   function applyOp(op){
     if(op.t==='noop')return;
@@ -1636,6 +1494,7 @@ function makeStore(priv,cat,privSha,catSha){
   function push(op){applyOp(op);fileOf(op.col).ops.push(op);emit(op.col);setStatus('pending');schedule();}
   async function serialize(f){
     if(f===files.cat)return utf8(JSON.stringify({docs:data.catalog}));
+    if(f===files.rev)return utf8(JSON.stringify({docs:data.reviews}));
     var o={receipts:data.receipts,sales:data.sales,settings:data.settings};
     var e=await encBytes(GH.pkey,utf8(JSON.stringify(o)));
     return utf8(JSON.stringify({v:1,salt:GH.cfg.salt,iv:e.iv,ct:e.ct}));
@@ -1645,7 +1504,7 @@ function makeStore(priv,cat,privSha,catSha){
     var fresh={};f.cols.forEach(function(c){fresh[c]={};});
     if(r){
       f.sha=r.sha;
-      if(f===files.cat){try{fresh.catalog=JSON.parse(r.text).docs||{};}catch(e){}}
+      if(f===files.cat||f===files.rev){try{fresh[f.cols[0]]=JSON.parse(r.text).docs||{};}catch(e){}}
       else{var o=JSON.parse(r.text),p=JSON.parse(new TextDecoder().decode(await decBytes(GH.pkey,o)));f.cols.forEach(function(c){fresh[c]=p[c]||{};});}
     }else f.sha='';
     f.cols.forEach(function(c){data[c]=fresh[c];});
@@ -1693,7 +1552,7 @@ function makeStore(priv,cat,privSha,catSha){
   };
   self.doc=function(path){var p=path.split('/');return docRef(p[0],p[1]);};
   self.flushNow=flushNow;
-  self.pending=function(){return files.priv.ops.length+files.cat.ops.length>0;};
+  self.pending=function(){return files.priv.ops.length+files.cat.ops.length+files.rev.ops.length>0;};
   self.rewritePriv=function(){files.priv.ops.push({t:'noop',col:'settings'});return flushNow();};
   self.retry=function(){return flushNow();};
   self.onStatus=null;
@@ -1826,20 +1685,30 @@ function renderBrand(){
   var lg=document.querySelector('header .logo'),src=logoSrc(sh.logo);if(lg.getAttribute('src')!==src)lg.setAttribute('src',src);
   var hl=$('herologo');if(hl){var bg=sh.logo?'url("'+src+'")':'';if(hl.style.backgroundImage!==bg)hl.style.backgroundImage=bg;}
   var eb=document.querySelector('.eyebrow');if(eb){var et=name+' · CCTV';if(eb.textContent!==et)eb.textContent=et;}
-  var tag=LANG==='lo'?(sh.tagLo||sh.tag):LANG==='en'?(sh.tagEn||sh.tag):sh.tag;
+  var tag=shopTag(sh);
   var phone=sh.phone||DEFAULT_PHONE,sub=document.querySelector('.brandtxt .sub');
   var html=tag?esc(tag):'<a class="subtel" href="tel:'+esc(phone.replace(/[^0-9+]/g,''))+'">☎ '+esc(phone)+'</a>';
   if(sub.dataset.h!==html){sub.dataset.h=html;sub.innerHTML=html;}
 }
+var ICO_PH='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',ICO_WA='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+function shopTag(sh){return LANG==='lo'?(sh.tagLo||sh.tag):LANG==='en'?(sh.tagEn||sh.tag):sh.tag;}
 function renderHeroContact(){
-  var sh=curShop(),h='',phone=sh.phone||DEFAULT_PHONE;
-  h+='<span class="herochat">ติดต่อ หรือ ทักแชท : <a class="herobtn" href="tel:'+esc(phone.replace(/[^0-9+]/g,''))+'" data-nt>'+esc(phone)+'</a></span>';
-  var wa=waDigits(sh.wa);
-  if(wa)h+='<a class="herobtn herowa" href="https://wa.me/'+wa+'" target="_blank" rel="noopener" data-nt>WhatsApp</a>';
-  if(sh.contact)h+='<span class="heroaddr" data-nt>'+esc(sh.contact)+'</span>';
-  if(sh.addr)h+='<span class="heroaddr" data-nt>'+esc(sh.addr)+'</span>';
-  $('hero-contact').innerHTML=h;
+  var sh=curShop(),phone=sh.phone||DEFAULT_PHONE,wa=waDigits(sh.wa);
+  var h='<div class="herolabel">ติดต่อ หรือ ทักแชท :</div><div class="herobtns"><a class="herobtn" href="tel:'+esc(phone.replace(/[^0-9+]/g,''))+'" data-nt>'+ICO_PH+esc(phone)+'</a>';
+  if(wa)h+='<a class="herobtn herowa" href="https://wa.me/'+wa+'" target="_blank" rel="noopener" data-nt>'+ICO_WA+'WhatsApp</a>';
+  h+='<button type="button" class="herobtn heroghost" id="hero-browse">ดูสินค้า ↓</button></div>';
+  if(sh.contact||sh.addr)h+='<div class="heroinfo" data-nt>'+(sh.contact?'<span>'+esc(sh.contact)+'</span>':'')+(sh.addr?'<span>'+esc(sh.addr)+'</span>':'')+'</div>';
+  if($('hero-contact').dataset.h!==h){$('hero-contact').dataset.h=h;$('hero-contact').innerHTML=h;}
 }
+function renderFooter(){
+  var sh=curShop(),name=sh.name||'TK STORE',phone=sh.phone||DEFAULT_PHONE,wa=waDigits(sh.wa),tag=shopTag(sh);
+  var h='<div class="fb"><img src="'+esc(logoSrc(sh.logo))+'" alt=""><div><div class="fname" data-nt>'+esc(name)+'</div>'+(tag?'<div class="ftag" data-nt>'+esc(tag)+'</div>':'')+'</div></div>'+
+    '<div class="flinks"><a href="tel:'+esc(phone.replace(/[^0-9+]/g,''))+'" data-nt>'+ICO_PH+esc(phone)+'</a>'+(wa?'<a href="https://wa.me/'+wa+'" target="_blank" rel="noopener" data-nt>'+ICO_WA+'WhatsApp</a>':'')+'</div>'+
+    ((sh.contact||sh.addr)?'<div class="finfo" data-nt>'+(sh.contact?'<span>'+esc(sh.contact)+'</span>':'')+(sh.addr?'<span>'+esc(sh.addr)+'</span>':'')+'</div>':'')+
+    '<div class="fcopy" data-nt>© '+new Date().getFullYear()+' '+esc(name)+'</div>';
+  var f=$('m-foot');if(f.dataset.h!==h){f.dataset.h=h;f.innerHTML=h;}
+}
+$('hero-contact').addEventListener('click',function(e){if(e.target.closest('#hero-browse'))location.hash='models';});
 function clearShopDirty(){Object.keys(SHOP_FIELDS).forEach(function(id){delete $(id).dataset.d;});}
 var SHOP_FIELDS={'st-name':'name','st-tag':'tag','st-tag-lo':'tagLo','st-tag-en':'tagEn','st-phone':'phone','st-contact':'contact','st-wa':'wa','st-addr':'addr'};
 Object.keys({'st-name':1,'st-tag':1,'st-tag-lo':1,'st-tag-en':1,'st-phone':1,'st-contact':1,'st-wa':1,'st-addr':1}).forEach(function(id){$(id).addEventListener('input',function(){this.dataset.d='1';});});
@@ -1867,19 +1736,183 @@ S.shop=shopFromDoc({});
 
 /* ---------- shop QR panel (settings) ---------- */
 function shopUrl(){return location.origin+location.pathname.replace(/index\.html$/,'');}
+function T3(th,en,lo){return LANG==='en'?en:LANG==='lo'?lo:th;}
+function renderFnav(){
+  var fn=$('fnav'),cur=S.view,l=[['home',T3('หน้าหลัก','Home','ໜ້າຫຼັກ')],['models',T3('สินค้า','Products','ສິນຄ້າ')],['reviews',T3('รีวิว','Reviews','ຣີວິວ')]];
+  var h=l.map(function(x){return '<a href="#'+x[0]+'" data-nt'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+'</a>';}).join('');
+  if(fn.dataset.h!==h){fn.dataset.h=h;fn.innerHTML=h;}
+  var t=$('tab-rv');if(t)t.textContent=T3('รีวิว','Reviews','ຣີວິວ');
+}
+
+/* ---------- installation reviews ---------- */
+S.rvDraft={id:'',created:0,imgs:[]};
+function revImg(id){return IMGLOC[id]||'images/'+id+'.jpg';}
+function revList(){
+  var arr=S.staff?Object.keys(S.revDocs||{}).map(function(id){return Object.assign({id:id},S.revDocs[id]);}):(S.rev||[]);
+  return arr.filter(function(r){return r&&(r.title||r.text||(r.imgs&&r.imgs.length));}).sort(function(a,b){
+    return String(b.date||'').localeCompare(String(a.date||''))||((Number(b.created)||0)-(Number(a.created)||0));});
+}
+function revMeta(r){return [r.place,(r.date&&/^\d{4}-\d{2}-\d{2}$/.test(r.date))?fmtDateLong(r.date):''].filter(Boolean).join(' · ');}
+function rvcard(r,compact){
+  var im=(r.imgs||[]).slice(0,6),n=Math.min(im.length,4),h='<article class="rvcard'+(compact?' compact':'')+'">',i;
+  if(im.length){
+    h+='<div class="rvph n'+n+'">';
+    for(i=0;i<n;i++)h+='<button type="button" data-act="rvzoom" data-rid="'+esc(r.id)+'" data-i="'+i+'" aria-label="'+T3('ดูรูป','View photo','ເບິ່ງຮູບ')+'"><img loading="lazy" alt="" src="'+esc(revImg(im[i]))+'">'+(i===3&&im.length>4?'<span class="more" data-nt>+'+(im.length-4)+'</span>':'')+'</button>';
+    h+='</div>';
+  }
+  var meta=revMeta(r);
+  return h+'<div class="rvbody">'+(r.title?'<h4 data-nt>'+esc(r.title)+'</h4>':'')+(meta?'<div class="rvmeta" data-nt>'+esc(meta)+'</div>':'')+(r.text?'<p data-nt>'+esc(r.text)+'</p>':'')+'</div></article>';
+}
+function renderHome(){
+  var inst=D.models.filter(function(o){return o.stock>0;});
+  var ft=inst.filter(function(o){return o.imageId;}).concat(inst.filter(function(o){return !o.imageId;})).slice(0,4);
+  $('h-featsec').hidden=!ft.length;
+  var h=ft.length?'<div class="sgrid c2" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+ft.map(function(o,i){return scard(o,i);}).join('')+'</div>':'';
+  if($('h-feat').dataset.h!==h){$('h-feat').dataset.h=h;$('h-feat').innerHTML=h;}
+  var rv=revList().slice(0,3);$('h-revsec').hidden=!rv.length;
+  h=rv.length?'<div class="rvlist">'+rv.map(function(r){return rvcard(r,true);}).join('')+'</div>':'';
+  if($('h-rev').dataset.h!==h){$('h-rev').dataset.h=h;$('h-rev').innerHTML=h;}
+}
+function renderReviews(){
+  var rv=revList();
+  $('rv-stats').textContent=rv.length?rv.length+' '+T3('รีวิว','reviews','ຣີວິວ'):'';
+  var h;
+  if(rv.length)h='<div class="rvlist">'+rv.map(function(r){return rvcard(r,false);}).join('')+'</div>';
+  else h='<p class="panel empty" data-nt>'+(S.loaded?T3('ยังไม่มีรีวิว','No reviews yet','ຍັງບໍ່ມີຣີວິວ'):T3('กำลังโหลด…','Loading…','ກຳລັງໂຫຼດ…'))+'</p>';
+  if($('rv-list').dataset.h!==h){$('rv-list').dataset.h=h;$('rv-list').innerHTML=h;}
+}
+function renderRvAdmin(){
+  if(!S.staff)return;
+  var d=S.rvDraft;
+  $('rv-formh').textContent=d.id?T3('แก้ไขรีวิว','Edit review','ແກ້ໄຂຣີວິວ'):T3('เพิ่มรีวิวใหม่','Add a new review','ເພີ່ມຣີວິວໃໝ່');
+  $('rv-cancel').hidden=!d.id;
+  $('rv-thumbs').innerHTML=d.imgs.map(function(it,i){return '<div class="rvthumb"><img alt="" src="'+esc(it.url||revImg(it.id))+'"><button type="button" data-act="rvimgdel" data-i="'+i+'" aria-label="'+T3('ลบรูป','Remove photo','ລຶບຮູບ')+'">×</button></div>';}).join('');
+  var rv=revList();
+  $('rv-admin-list').innerHTML=rv.length?rv.map(function(r){
+    var f=(r.imgs||[])[0],meta=revMeta(r);
+    return '<div class="rvrow">'+(f?'<img alt="" src="'+esc(revImg(f))+'">':'<span class="noimg"></span>')+'<div class="t"><b data-nt>'+esc(r.title||r.text||'')+'</b><span data-nt>'+esc(meta)+'</span></div>'+
+      '<button type="button" class="ghost" data-act="rvedit" data-id="'+esc(r.id)+'">'+T3('แก้ไข','Edit','ແກ້ໄຂ')+'</button><button type="button" class="ghost" data-act="rvdel" data-id="'+esc(r.id)+'">'+T3('ลบ','Delete','ລຶບ')+'</button></div>';
+  }).join(''):'<p class="lede" data-nt>'+T3('ยังไม่มีรีวิว','No reviews yet','ຍັງບໍ່ມີຣີວິວ')+'</p>';
+}
+function resetRv(){
+  S.rvDraft={id:'',created:0,imgs:[]};
+  $('rv-title').value='';$('rv-place').value='';$('rv-text').value='';$('rv-date').value=today();setMsg('rv-msg','');
+  renderRvAdmin();
+}
+function rvEdit(id){
+  if(!staffOn())return;var r=(S.revDocs||{})[id];if(!r)return;
+  S.rvDraft={id:id,created:r.created||0,imgs:(r.imgs||[]).map(function(x){return {id:x};})};
+  $('rv-title').value=r.title||'';$('rv-place').value=r.place||'';$('rv-text').value=r.text||'';$('rv-date').value=r.date||today();setMsg('rv-msg','');
+  renderRvAdmin();$('f-rv').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function rvDel(id){
+  if(!staffOn())return;
+  if(!window.confirm(T3('ลบรีวิวนี้?','Delete this review?','ລຶບຣີວິວນີ້?')))return;
+  S.db.collection('reviews').doc(id).delete();
+  if(S.rvDraft.id===id)resetRv();
+  toast(T3('ลบรีวิวแล้ว','Review deleted','ລຶບຣີວິວແລ້ວ'));
+}
+async function onRvPick(){
+  var fs=Array.prototype.slice.call(this.files||[]);this.value='';
+  if(!fs.length||!staffOn())return;
+  for(var k=0;k<fs.length;k++){
+    if(S.rvDraft.imgs.length>=6){toast(T3('ใส่รูปได้สูงสุด 6 รูป','Up to 6 photos','ໃສ່ຮູບໄດ້ສູງສຸດ 6 ຮູບ'),true);break;}
+    try{var bl=await resizeImage(fs[k]);S.rvDraft.imgs.push({blob:bl,url:URL.createObjectURL(bl)});}
+    catch(err){toast(T3('เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น','Cannot open this photo','ເປີດຮູບນີ້ບໍ່ໄດ້'),true);}
+  }
+  renderRvAdmin();
+}
+['rv-photo','rv-photo-cam'].forEach(function(i){$(i).addEventListener('change',onRvPick);});
+$('rv-date').value=today();
+$('f-rv').addEventListener('submit',async function(e){
+  e.preventDefault();if(!staffOn())return;
+  var d=S.rvDraft,title=$('rv-title').value.trim(),text=$('rv-text').value.trim();
+  if(!title&&!text&&!d.imgs.length){setMsg('rv-msg',T3('ใส่หัวข้อ รายละเอียด หรือรูปอย่างน้อยหนึ่งอย่าง','Add a title, text or a photo','ໃສ່ຫົວຂໍ້, ລາຍລະອຽດ ຫຼື ຮູບຢ່າງໜ້ອຍໜຶ່ງຢ່າງ'));return;}
+  setMsg('rv-msg','');var btn=$('rv-save');btn.disabled=true;
+  try{
+    var ids=[];
+    for(var k=0;k<d.imgs.length;k++){var it=d.imgs[k];if(!it.id){var up=await S.assets.upload(it.blob);it.id=up.id;}ids.push(it.id);}
+    var doc={title:title,place:$('rv-place').value.trim(),date:$('rv-date').value||today(),text:text,imgs:ids,created:d.created||Date.now()};
+    var col=S.db.collection('reviews');
+    if(d.id)col.doc(d.id).set(doc);else col.add(doc);
+    toast(T3('บันทึกรีวิวแล้ว','Review saved','ບັນທຶກຣີວິວແລ້ວ'));resetRv();
+  }catch(err){setMsg('rv-msg',T3('บันทึกรูปไม่สำเร็จ ลองใหม่อีกครั้ง','Could not save the photos. Try again.','ບັນທຶກຮູບບໍ່ສຳເລັດ ລອງໃໝ່'));}
+  btn.disabled=false;
+});
+/* photo viewer */
+var LB={list:[],i:0};
+function lbShow(){var lb=$('lb');lb.querySelector('img').src=LB.list[LB.i];lb.querySelector('.c').textContent=(LB.i+1)+' / '+LB.list.length;
+  lb.querySelector('.p').hidden=lb.querySelector('.n').hidden=LB.list.length<2;}
+function lbOpen(rid,i){
+  var r=revList().filter(function(x){return x.id===rid;})[0];if(!r||!(r.imgs||[]).length)return;
+  LB.list=r.imgs.map(revImg);LB.i=Math.min(i||0,LB.list.length-1);$('lb').hidden=false;lbShow();
+}
+function lbClose(){var lb=$('lb');if(lb)lb.hidden=true;}
+$('lb').addEventListener('click',function(e){
+  var c=e.target.classList;
+  if(c.contains('p')){LB.i=(LB.i+LB.list.length-1)%LB.list.length;lbShow();}
+  else if(c.contains('n')){LB.i=(LB.i+1)%LB.list.length;lbShow();}
+  else if(e.target.tagName!=='IMG')lbClose();
+});
+document.addEventListener('keydown',function(e){
+  if($('lb').hidden)return;
+  if(e.key==='Escape')lbClose();
+  else if(e.key==='ArrowLeft'){LB.i=(LB.i+LB.list.length-1)%LB.list.length;lbShow();}
+  else if(e.key==='ArrowRight'){LB.i=(LB.i+1)%LB.list.length;lbShow();}
+});
+
+/* ---------- QR poster: logo + shop name + QR, text follows the language ---------- */
+var QRP={sig:'',tok:0};
+function loadImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(im);};im.onerror=function(){res(null);};im.src=src;});}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function fitText(c,txt,weight,size,maxW,fam){var z=size;do{c.font=weight+' '+z+'px '+fam;z-=2;}while(c.measureText(txt).width>maxW&&z>16);}
+async function drawPoster(cv){
+  var my=++QRP.tok,sh=curShop(),name=sh.name||'TK STORE',tag=shopTag(sh),phone=sh.phone||DEFAULT_PHONE,url=shopUrl();
+  var P=LANG==='lo'?{cap:['ສະແກນເພື່ອເບິ່ງສິນຄ້າ ລາຄາ','ແລະ ຣີວິວການຕິດຕັ້ງ'],call:'ຕິດຕໍ່ ຫຼື ທັກແຊັດ'}:
+        LANG==='en'?{cap:['Scan to view products, prices','and installation reviews'],call:'Contact or chat'}:
+        {cap:['สแกนเพื่อดูสินค้า ราคา','และรีวิวการติดตั้ง'],call:'ติดต่อ หรือ ทักแชท'};
+  var FF=LANG==='lo'?'"Noto Sans Lao","Prompt","Noto Sans Thai",system-ui,sans-serif':'"Prompt","Noto Sans Thai","Noto Sans Lao",system-ui,sans-serif';
+  try{await Promise.all([document.fonts.load('700 48px Prompt','กA'),document.fonts.load('600 48px Prompt','กA'),document.fonts.load('700 48px "Noto Sans Lao"','ກ'),document.fonts.load('600 48px "Noto Sans Lao"','ກ')]);}catch(e){}
+  var logo=await loadImg(logoSrc(sh.logo));
+  if(my!==QRP.tok)return;
+  var W=1080,H=1500,c=cv.getContext('2d');cv.width=W;cv.height=H;
+  c.fillStyle='#f4f5fb';c.fillRect(0,0,W,H);
+  var g=c.createLinearGradient(0,0,W,640);g.addColorStop(0,'#0B0C2B');g.addColorStop(1,'#1d1f66');c.fillStyle=g;c.fillRect(0,0,W,640);
+  c.fillStyle='#FF7A1F';c.fillRect(0,640,W,10);
+  /* logo plate */
+  var bx=140,by=64,bw=800,bh=210;c.fillStyle='#fff';rrect(c,bx,by,bw,bh,36);c.fill();
+  if(logo){var iw=logo.naturalWidth||logo.width,ih=logo.naturalHeight||logo.height,sc=Math.min((bw-40)/iw,(bh-30)/ih),dw=iw*sc,dh=ih*sc;c.drawImage(logo,bx+(bw-dw)/2,by+(bh-dh)/2,dw,dh);}
+  c.textAlign='center';c.textBaseline='alphabetic';
+  c.fillStyle='#fff';fitText(c,name,700,84,900,FF);c.fillText(name,W/2,382);
+  if(tag){c.fillStyle='rgba(255,255,255,.78)';fitText(c,tag,500,36,900,FF);c.fillText(tag,W/2,444);}
+  /* QR card */
+  c.save();c.shadowColor='rgba(10,15,60,.35)';c.shadowBlur=40;c.shadowOffsetY=14;c.fillStyle='#fff';rrect(c,170,500,740,740,44);c.fill();c.restore();
+  var t=document.createElement('canvas');QR.draw(t,url,640);
+  c.imageSmoothingEnabled=false;c.drawImage(t,170+(740-t.width)/2,500+(740-t.height)/2);c.imageSmoothingEnabled=true;
+  c.fillStyle='#0B0C2B';fitText(c,P.cap[0],600,50,940,FF);c.fillText(P.cap[0],W/2,1316);
+  fitText(c,P.cap[1],600,50,940,FF);c.fillText(P.cap[1],W/2,1378);
+  c.fillStyle='#E8620A';var line=P.call+' : '+phone;fitText(c,line,700,44,940,FF);c.fillText(line,W/2,1452);
+}
 function renderShopQR(){
-  try{QR.draw($('qr-cv'),shopUrl(),1000);$('qr-url').textContent=shopUrl();}
-  catch(e){$('qr-url').textContent=shopUrl();}
+  try{
+    if(!S.staff)return;
+    var sh=curShop(),sig=[LANG,sh.name,shopTag(sh),sh.phone,logoSrc(sh.logo),shopUrl()].join('|');
+    if(sig===QRP.sig)return;QRP.sig=sig;
+    $('qr-url').textContent=shopUrl();
+    drawPoster($('qr-cv')).catch(function(){QRP.sig='';});
+  }catch(e){}
 }
 $('qr-save').addEventListener('click',function(){
-  var cv=$('qr-cv');
-  cv.toBlob(function(b){if(!b)return toast('บันทึกไม่สำเร็จ',true);S.dl.save({filename:'tk-store-qr.png',data:b});toast('บันทึก QR code แล้ว');},'image/png');
+  $('qr-cv').toBlob(function(b){if(!b)return toast(T3('บันทึกไม่สำเร็จ','Could not save','ບັນທຶກບໍ່ສຳເລັດ'),true);S.dl.save({filename:'tk-store-qr-'+LANG+'.png',data:b});toast(T3('บันทึกโปสเตอร์ QR แล้ว','QR poster saved','ບັນທຶກໂປສເຕີ QR ແລ້ວ'));},'image/png');
+});
+$('qr-plain').addEventListener('click',function(){
+  var t=document.createElement('canvas');QR.draw(t,shopUrl(),1000);
+  t.toBlob(function(b){if(!b)return toast(T3('บันทึกไม่สำเร็จ','Could not save','ບັນທຶກບໍ່ສຳເລັດ'),true);S.dl.save({filename:'tk-store-qr-plain.png',data:b});toast(T3('บันทึก QR code แล้ว','QR code saved','ບັນທຶກ QR code ແລ້ວ'));},'image/png');
 });
 $('qr-copy').addEventListener('click',async function(){
   try{await navigator.clipboard.writeText(shopUrl());toast('คัดลอกลิงก์แล้ว');}
   catch(e){window.prompt('คัดลอกลิงก์นี้',shopUrl());}
 });
-renderShopQR();
 
 /* ---------- save indicator ---------- */
 function savePill(){
@@ -1905,6 +1938,12 @@ async function loadPublic(){
       S.cat=Object.keys(d).map(function(id){return Object.assign({id:id},d[id]||{});});
       S.changed=true;
     }
+    try{
+      var rr=await fetch('data/reviews.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'}),rt='';
+      if(rr.ok)rt=await rr.text();
+      if(rt!==S.revText){S.revText=rt;var rd={};try{rd=(rt?JSON.parse(rt).docs:{})||{};}catch(e){}
+        S.rev=Object.keys(rd).map(function(id){return Object.assign({id:id},rd[id]||{});});S.changed=true;}
+    }catch(e){}
     S.loaded=true;S.ready=true;hideLoad();
   }catch(e){if(!S.loaded){S.loaded=true;showLoad('โหลดข้อมูลสินค้าไม่สำเร็จ ลองเปิดหน้านี้ใหม่');}}
 }
@@ -1937,11 +1976,12 @@ async function init(){
 /* ---------- admin session ---------- */
 async function startAdmin(token,key,quiet){
   GH.token=token;GH.cfg=S.cfg;GH.pkey=key;
-  var pf=await ghGet(PRIV_PATH),cf=await ghGet(CAT_PATH);
-  var priv={receipts:{},sales:{},settings:{}},cat={};
+  var pf=await ghGet(PRIV_PATH),cf=await ghGet(CAT_PATH),rf=await ghGet(REV_PATH);
+  var priv={receipts:{},sales:{},settings:{}},cat={},rev={};
   if(pf){priv=JSON.parse(new TextDecoder().decode(await decBytes(key,JSON.parse(pf.text))));}
   if(cf){try{cat=JSON.parse(cf.text).docs||{};}catch(e){}}
-  var st=makeStore(priv,cat,pf?pf.sha:'',cf?cf.sha:'');
+  if(rf){try{rev=JSON.parse(rf.text).docs||{};}catch(e){}}
+  var st=makeStore(priv,cat,pf?pf.sha:'',cf?cf.sha:'',rev,rf?rf.sha:'');
   st.onStatus=showSave;
   S.store=st;S.db=st;S.assets=makeAssets();
   S.staff=true;S.canWrite=true;S.unlocked=true;S.authDone=true;
@@ -1953,6 +1993,7 @@ function subscribeAdmin(db){
   var done={r:false,s:false};
   function mark(k){S.loaded=true;done[k]=true;if(done.r&&done.s){S.ready=true;hideLoad();}}
   db.collection('catalog').onSnapshot(function(snap){S.catDocs={};snap.docs.forEach(function(d){S.catDocs[d.id]=d.data()||{};});S.catLoaded=true;syncCatalog();});
+  db.collection('reviews').onSnapshot(function(snap){S.revDocs={};snap.docs.forEach(function(d){S.revDocs[d.id]=d.data()||{};});renderAll();});
   db.collection('receipts').onSnapshot(function(snap){S.receipts=snap.docs.map(normR).filter(Boolean);S.rawR=snap.docs.map(function(d){return {id:d.id,data:d.data()};});mark('r');renderAll();});
   db.collection('sales').onSnapshot(function(snap){S.sales=snap.docs.map(normS).filter(Boolean);S.rawS=snap.docs.map(function(d){return {id:d.id,data:d.data()};});mark('s');renderAll();});
   db.doc('settings/config').onSnapshot(function(snap){if(snap.exists){var sd=snap.data()||{};if(CUR.indexOf(sd.currency)>=0)S.currency=sd.currency;if(Number(sd.rate)>0)S.rate=Number(sd.rate);S.shop=shopFromDoc(sd);}renderAll();});
@@ -2002,6 +2043,7 @@ async function doSetup(pw){
   }
   var cf=await ghGet(CAT_PATH);
   if(!cf)await ghPut(CAT_PATH,utf8('{"docs":{}}'),'','TK STORE setup');
+  if(!(await ghGet(REV_PATH)))await ghPut(REV_PATH,utf8('{"docs":{}}'),'','TK STORE setup');
   await ghPut(CFG_PATH,utf8(JSON.stringify(cfg,null,1)),'','TK STORE setup');
   S.cfg=cfg;S.needSetup=false;
   await startAdmin(token,key);
@@ -2436,7 +2478,7 @@ function attachNum(id){
 ['r-cost','r-price','r-costalt','r-pricealt','s-price'].forEach(function(i){attachNum(i);});
 
 /* ---------- language (Thai is the source text; en/lo are applied to the DOM) ---------- */
-var DICT={"en": [["ซื้อล่าสุด", "Last bought"], ["กำไร/เครื่อง", "Profit/unit"], ["กำไร", "Profit"], ["ขายแล้ว", "Sold"], ["แดชบอร์ดกล้องวงจรปิด", "CCTV Dashboard"], ["สต็อก รับเข้า ขายออก รายเดือน", "Inventory, stock in and sales by month"], ["เมนูหลัก", "Main menu"], ["สรุปรายเดือน", "Monthly summary"], ["สรุป", "Summary"], ["รับเข้า", "Stock in"], ["ขายออก", "Sales"], ["รุ่นสินค้า", "Products"], ["ตั้งค่า", "Settings"], ["กำลังโหลดข้อมูล…", "Loading data…"], ["บัญชีนี้ดูข้อมูลได้อย่างเดียว ต้องมีสิทธิ์ผู้ร่วมแก้ไขจึงจะบันทึกหรือลบรายการได้", "This account can only view data. Editor access is needed to save or delete entries."], ["ภาษา", "Language"], ["เลือกภาษาที่ใช้แสดงหน้าจอ ตั้งค่าเฉพาะเครื่องนี้", "Choose the language shown on screen. This only applies to this device."], ["สกุลเงินและอัตราแลกเปลี่ยน", "Currency and exchange rate"], ["ใช้รวมยอดและกำไรในหน้าสรุปและรายการต่าง ๆ ตั้งค่านี้ใช้ร่วมกันทุกเครื่อง", "Used to add up totals and profit on the summary and lists. This setting is shared by every device."], ["สกุลเงินที่แสดง", "Display currency"], ["สกุลเงินราคาซื้อ", "Buy price currency"], ["สกุลเงินราคาขาย", "Sell price currency"], ["สกุลเงิน", "Currency"], ["อัตราแลกเปลี่ยน", "Exchange rate"], ["กีบ", "Kip"], ["บาท", "Baht"], ["ยังไม่มีข้อมูล เริ่มจาก", "No data yet. Start on the"], ["หน้ารับเข้า", "Stock in page"], ["เพื่อเพิ่มรุ่นกล้องและจำนวน แล้วบันทึกการขายที่หน้าขายออก ตัวเลขรายเดือนจะขึ้นที่นี่", "to add camera models and quantities, then record sales on the Sales page. Monthly numbers will show up here."], [" รายการขาย", " sales entries"], [" รายการรับเข้า", " stock-in entries"], ["ยอดขายรวม", "Total sales"], ["ราคาขายทั้งหมดของเดือน", "All selling prices this month"], ["ซื้อเข้ารวม", "Total purchases"], ["ราคาซื้อทั้งหมดของเดือน", "All buying prices this month"], ["กำไรขั้นต้นจากที่ขาย (ยอดขาย − ต้นทุนเฉลี่ยรุ่นนั้น)", "Gross profit on items sold (sales − average cost of that model)"], ["ยอดขายเทียบต้นทุนซื้อเข้า 6 เดือนล่าสุด", "Sales vs purchase cost, last 6 months"], ["ยังไม่มียอดขายหรือการซื้อเข้าใน 6 เดือนนี้", "No sales or purchases in these 6 months yet"], ["6 เดือนล่าสุด", "Last 6 months"], [" · ขาย ", " · Sales "], [" · ซื้อเข้า ", " · Purchases "], ["ยอดขาย", "Sales"], ["ซื้อเข้า", "Purchases"], ["แต่ละรุ่นใน", "Each model in "], ["รับเข้า (เครื่อง)", "Stock in (units)"], ["ขายออก (เครื่อง)", "Sales (units)"], ["รุ่น", "Model"], ["รวม", "Total"], ["เดือนนี้ยังไม่มีรายการรับเข้าหรือขายออก", "No stock in or sales this month yet"], ["เดือนก่อนหน้า", "Previous month"], ["เดือนถัดไป", "Next month"], ["เลือกเดือนจากปฏิทิน", "Pick a month from the calendar"], ["เดือนนี้", "This month"], ["แตะรูปสินค้าที่มีอยู่เพื่อเพิ่มจำนวน หรือกด “สินค้าใหม่” เพื่อเพิ่มรุ่นพร้อมรูป จะได้ไม่พิมพ์ชื่อซ้ำ", "Tap a product photo to add more units, or tap “New product” to add a new model with a photo, so you never retype names."], ["เลือกสินค้าที่ขาย", "Choose the product sold"], ["เลือกสินค้า", "Choose a product"], ["สินค้าใหม่", "New product"], ["เพิ่มรุ่นพร้อมรูป", "Add a model with a photo"], ["ถ่ายรูป / เลือกรูปสินค้า", "Take / choose a product photo"], ["เปลี่ยนรูปสินค้า (ไม่บังคับ)", "Change product photo (optional)"], ["เพิ่มรูปสินค้า (ไม่บังคับ)", "Add product photo (optional)"], ["เลือกรูปแล้ว แตะเพื่อเปลี่ยน", "Photo chosen, tap to change"], ["ชื่อรุ่นสินค้า", "Product model name"], ["ชื่อรุ่น", "Model name"], ["เช่น ประกัน 2 ปี, หมุนได้, โทออกได้, ซื้อมาจากร้านไหน ฯลฯ", "e.g. 2-year warranty, rotates, two-way calling, where it was bought, etc."], ["เช่น", "e.g."], ["เลือกชนิด", "Choose type"], ["ชนิดและสเปกจะแสดงตรงนี้", "Type and specs show here"], ["ชนิด", "Type"], ["โดม", "Dome"], ["บูลเล็ต", "Bullet"], ["PTZ หมุนได้", "PTZ (rotating)"], ["ไร้สาย Wi-Fi", "Wireless Wi-Fi"], ["เครื่องบันทึก DVR/NVR", "DVR/NVR recorder"], ["อื่น ๆ", "Other"], ["สเปก", "Specs"], ["ไม่บังคับ", "optional"], ["โทออกได้", "two-way calling"], ["ยี่ห้อ", "Brand"], ["รหัสสินค้า", "Product code"], ["บาร์โค้ด", "barcode"], ["รายละเอียดเพิ่มเติม", "More details"], ["ซื้อจาก", "Bought from"], ["วันที่รับเข้า", "Date received"], ["จำนวนที่รับเข้า (เครื่อง)", "Quantity received (units)"], ["ราคาซื้อ/เครื่อง", "Buy price / unit"], ["ราคาขาย/เครื่อง", "Sell price / unit"], ["บันทึกรับเข้า", "Save stock in"], ["ยกเลิก", "Cancel"], ["อัปเดตสินค้า", "Update product"], ["ไม่ใส่จำนวน = อัปเดตราคาขายหรือรูปของรุ่นนี้อย่างเดียว", "No quantity = only update this model’s selling price or photo"], ["รวมต้นทุน", "Total cost"], ["(เดิม ", "(was "], ["(ตอนนี้)", "(now)"], ["ตามที่รับเข้า", "as received"], ["มีรุ่นนี้อยู่แล้ว แตะรูปสินค้าด้านบนเพื่อเพิ่มจำนวนแทน", "This model already exists. Tap its photo above to add quantity instead."], ["มีรุ่นนี้อยู่แล้ว", "This model already exists"], ["แตะเพื่อเพิ่มจำนวนให้รุ่นนี้", "Tap to add stock to this model"], ["เลือกวันที่รับเข้า", "Choose the date received"], ["กรอกชื่อรุ่นกล้อง", "Enter the camera model name"], ["กรอกจำนวนที่รับเข้า หรือใส่ราคาขายใหม่ หรือเลือกรูป เพื่ออัปเดตสินค้า", "Enter a quantity, a new selling price or choose a photo to update the product"], ["จำนวนต้องเป็นเลขเต็มตั้งแต่ 1 เครื่องขึ้นไป", "Quantity must be a whole number, 1 unit or more"], ["กรอกราคาซื้อต่อเครื่อง", "Enter the buying price per unit"], ["ราคาขายต้องไม่ติดลบ", "Selling price cannot be negative"], ["กำลังอัปโหลดรูป…", "Uploading photo…"], ["อัปเดตสินค้าแล้ว", "Product updated"], ["บันทึกรับเข้าแล้ว", "Stock in saved:"], ["อัปโหลดรูปไม่สำเร็จ ลองเลือกรูปใหม่ หรือกดลบรูปแล้วบันทึกโดยไม่ใส่รูป", "Photo upload failed. Try choosing a new photo, or remove it and save without one."], ["เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น", "Cannot open this photo. Try another one."], ["แตะรูปสินค้าที่ขาย ระบบเติมราคาขายให้และลดจำนวนคงเหลือหลังบันทึก", "Tap the photo of the product sold. The price is filled in for you and stock goes down after saving."], ["ยังไม่มีรุ่นในสต็อก", "No models in stock yet."], ["เพิ่มที่หน้ารับเข้า", "Add them on the Stock in page"], ["ก่อนบันทึกการขาย", "before recording a sale."], ["วันที่ขาย", "Date sold"], ["จำนวนที่ขาย (เครื่อง)", "Quantity sold (units)"], ["ลูกค้า", "Customer"], ["บันทึกการขายแล้ว", "Sale saved:"], ["บันทึกการขาย", "Save sale"], ["สต็อกคงเหลือ", "Stock left"], [" เครื่อง ขายเกินไม่ได้", " units. Cannot sell more than this."], [" · คงเหลือหลังขาย ", " · left after sale "], ["เลือกรุ่นกล้อง", "Choose a camera model"], ["เลือกวันที่ขาย", "Choose the date sold"], ["กรอกราคาขายต่อเครื่อง", "Enter the selling price per unit"], ["เลือกวันที่", "Select date"], ["เดือนนี้ยังไม่มีรายการรับเข้า", "No stock in this month yet"], ["เดือนนี้ยังไม่มีรายการขาย", "No sales this month yet"], [" รายการ · รับเข้า ", " entries · received "], [" รายการ · ขายออก ", " entries · sold "], [" เครื่อง · ซื้อรวม ", " units · bought for "], [" เครื่อง · ยอดขายรวม ", " units · total sales "], [" รายการ", " entries"], ["ยืนยันลบ", "Confirm delete"], ["ลบข้อมูลตัวอย่างแล้ว", "Sample data deleted"], ["ลบข้อมูลตัวอย่าง (", "Delete sample data ("], ["ลบรายการแล้ว", "Entry deleted"], ["ลบ", "Delete"], ["ข้อมูลตัวอย่าง", "Sample data"], ["ตัวเลขที่เห็นเป็นตัวอย่าง ลบออกก่อนเริ่มใช้งานจริง", "The numbers shown are samples. Delete them before real use."], ["ตัวอย่าง", "Sample"], ["ค้นหารุ่น", "Search models"], [" รุ่น · คงเหลือรวม ", " models · total stock "], ["ยังไม่มีรุ่นสินค้า", "No products yet."], ["แล้วรุ่นจะขึ้นที่นี่พร้อมรูปและราคา", "and they will appear here with photos and prices."], ["ไม่พบรุ่นที่ตรงกับคำค้น", "No models match your search"], ["ดูรูปและรายละเอียด", "View photo and details"], ["รายละเอียดสินค้า", "Product details"], ["จำนวนไม่ตรง", "Count error"], ["ใกล้หมด", "Low stock"], ["หมด", "Out of stock"], ["มีของ", "In stock"], ["ราคาขาย", "Selling price"], ["ราคา", "Price"], ["คงเหลือ", "Stock"], ["เครื่อง", "units"], ["ปฏิทิน", "Calendar"], ["เลือกเดือนและปี", "Choose month and year"], ["ปีก่อนหน้า", "Previous year"], ["ปีถัดไป", "Next year"], ["วันนี้", "Today"], ["ปิด", "Close"], ["บัญชีนี้บันทึกข้อมูลไม่ได้ ต้องมีสิทธิ์ผู้ร่วมแก้ไข", "This account cannot save data. Editor access is required."], ["บันทึกไม่สำเร็จ ลองอีกครั้ง", "Could not save. Please try again."], ["ยังเชื่อมต่อข้อมูลไม่ได้ ตัวเลขที่เห็นอาจไม่ใช่ล่าสุด", "Cannot reach the data yet. The numbers shown may be out of date."], ["เปิดแดชบอร์ดนี้ในแอป Claude ที่ลงชื่อเข้าใช้แล้วจึงจะดูและบันทึกข้อมูลได้", "Open this dashboard in the Claude app while signed in to view and save data."], ["สิทธิ์เข้าถึงข้อมูลถูกยกเลิก", "Data access has been revoked"], ["อ่านข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "Could not read the data. Try reopening this page."], ["ราคาซื้อเป็นเงินบาท", "Buy price in baht"], ["ราคาซื้อเป็นเงินกีบ", "Buy price in kip"], ["ราคาขายเป็นเงินบาท", "Sell price in baht"], ["ราคาขายเป็นเงินกีบ", "Sell price in kip"], ["เว้นว่าง = คำนวณจากอัตราแลกเปลี่ยน", "Leave blank = calculated from the exchange rate"], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน ต้องล็อกอินด้วยบัญชีที่มีสิทธิ์แก้ไขจึงจะเข้าได้ ตอนนี้บัญชีของคุณยังไม่มีสิทธิ์", "The back office is for the owner and staff. Sign in with an account that has edit access to enter. Your account does not have access yet."], ["เข้าสู่ระบบหลังบ้าน", "Back office login"], ["กำลังตรวจสอบสิทธิ์…", "Checking access…"], ["กลับหน้าบ้าน", "Back to storefront"], ["ตรวจสอบอีกครั้ง", "Check again"], ["หลังบ้าน", "Back office"], ["หน้าบ้าน", "Storefront"], ["กล้องวงจรปิด", "CCTV cameras"], ["รายเดือนของปี ", "Monthly breakdown for "], ["แต่ละรุ่นในปี ", "Each model in "], ["รายเดือน", "Monthly"], ["รายปี", "Yearly"], ["ปีนี้", "This year"], ["เดือน", "Month"], ["ค้างชำระทั้งหมด", "Total unpaid"], ["ค้างชำระ", "Unpaid"], ["ชำระแล้ว", "Paid"], ["รับเงินเดือนนี้ เงินสด / โอนเงิน", "Received this month: cash / transfer"], ["เงินสด", "Cash"], ["โอนเงิน", "Transfer"], ["สถานะการชำระ", "Payment status"], ["ช่องทางชำระ", "Payment method"], ["แก้ไขรายการรับเข้า", "Edit stock-in entry"], ["แก้ไขรายการขาย", "Edit sales entry"], ["บันทึกการแก้ไขแล้ว", "Changes saved"], ["บันทึกการแก้ไข", "Save changes"], ["แก้ไข", "Edit"], ["แก้แล้วสต็อกจะติดลบ (ขายไปแล้วมากกว่าจำนวนนี้)", "Stock would go negative after this change (more has already been sold)"], ["บันทึกการรับเงินแล้ว", "Payment recorded"], ["รับเงินแล้ว", "Mark paid"], ["ใบเสร็จรับเงิน", "Receipt"], ["ใบเสร็จ", "Receipt"], ["ใบเสนอราคา", "Quotation"], ["สร้างใบเสนอราคา", "Create quotation"], ["เลือกสินค้าและใส่ราคาอย่างน้อย 1 รายการ", "Choose a product and enter a price for at least 1 line"], ["+ เพิ่มรายการ", "+ Add line"], ["ชื่อลูกค้า", "Customer name"], ["รายการ", "Item"], ["จำนวน", "Qty"], ["ราคา/เครื่อง", "Price / unit"], ["รวมทั้งสิ้น", "Grand total"], ["เลขที่", "No."], ["วันที่", "Date"], ["ขอบคุณที่ใช้บริการ", "Thank you for your purchase"], ["ราคานี้อาจเปลี่ยนแปลงได้ กรุณาสอบถามก่อนสั่งซื้อ", "Prices are subject to change. Please confirm before ordering."], ["พิมพ์ไม่ได้ในมุมมองนี้ ลองบันทึกเป็นไฟล์แล้วเปิดพิมพ์", "Printing is not available in this view. Save as a file, then open and print it."], ["บันทึกเป็นไฟล์", "Save as file"], ["พิมพ์", "Print"], ["ข้อมูลร้าน", "Shop info"], ["แสดงบนใบเสร็จและใบเสนอราคา", "Shown on receipts and quotations"], ["เบอร์โทร", "Phone"], ["ที่อยู่", "Address"], ["บันทึกข้อมูลร้านแล้ว", "Shop info saved"], ["บันทึกข้อมูลร้าน", "Save shop info"], ["ส่งออกและสำรองข้อมูล", "Export and backup"], ["ไฟล์ CSV เปิดด้วย Excel ได้ ส่วนไฟล์สำรองใช้นำข้อมูลกลับเข้ามาภายหลัง", "CSV files open in Excel. The backup file can be used to restore your data later."], ["ส่งออกรายการขาย (CSV)", "Export sales (CSV)"], ["ส่งออกรายการรับเข้า (CSV)", "Export stock in (CSV)"], ["ส่งออกสต็อกคงเหลือ (CSV)", "Export stock left (CSV)"], ["ส่งออกสรุปรายปี (CSV)", "Export yearly summary (CSV)"], ["ดาวน์โหลดไฟล์สำรองข้อมูล", "Download backup file"], ["นำเข้าไฟล์สำรองข้อมูล", "Import backup file"], ["ยืนยันนำเข้าข้อมูล", "Confirm import"], ["พบไฟล์สำรอง:", "Backup found:"], ["ข้อมูลที่มีอยู่แล้วจะถูกแทนที่ด้วยข้อมูลในไฟล์ (ไม่ลบรายการอื่น)", "Existing entries will be replaced by the file’s data (other entries are not deleted)"], ["ไฟล์นี้ไม่ใช่ไฟล์สำรองของ TK STORE", "This is not a TK STORE backup file"], ["กำลังนำเข้า ", "Importing "], ["นำเข้าข้อมูลแล้ว ", "Imported "], ["นำเข้าข้อมูลแล้ว", "Data imported"], ["นำเข้าไม่สำเร็จ (", "Import failed ("], ["ลองอีกครั้ง", "Try again"], ["บันทึกไฟล์แล้ว", "File saved"], ["บันทึกไฟล์ไม่สำเร็จ", "Could not save the file"], ["บันทึกไฟล์ไม่ได้ในมุมมองนี้", "Saving files is not available in this view"], ["ราคาซื้อสกุลอื่น", "Buy price (other currency)"], ["ราคาขายสกุลอื่น", "Sell price (other currency)"], ["ราคาซื้อ", "Buy price"], ["ช่องทาง", "Method"], ["รหัส", "Code"], ["หมายเหตุ", "Note"], ["ปี ", "Year "], ["ล็อกอิน", "Log in"], ["ออกจากระบบ", "Log out"], ["รหัสผ่านปัจจุบัน", "Current password"], ["ยืนยันรหัสผ่านใหม่", "Confirm new password"], ["รหัสผ่านใหม่", "New password"], ["ตั้งรหัสผ่านใหม่", "Set a new password"], ["ยืนยันรหัสผ่าน", "Confirm password"], ["รหัสผ่านไม่ถูกต้อง", "Incorrect password"], ["รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร", "Password must be at least 6 characters"], ["รหัสผ่านสองช่องไม่ตรงกัน", "The two passwords do not match"], ["ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่", "Too many attempts. Wait a moment and try again."], ["ตั้งรหัสผ่านและเข้าสู่ระบบ", "Set password and log in"], ["ตั้งรหัสผ่านครั้งแรก รหัสนี้ใช้ล็อกอินเข้าหลังบ้านทุกครั้ง", "Set your first password. You will use it to log in to the back office each time."], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน กรอกรหัสผ่านเพื่อเข้าสู่ระบบ", "The back office is for the owner and staff. Enter your password to log in."], ["บัญชีนี้ไม่มีสิทธิ์เข้าหลังบ้าน ต้องเปิดด้วยบัญชีเจ้าของร้านหรือพนักงานที่ได้รับสิทธิ์แก้ไข", "This account cannot enter the back office. Open it with the owner’s account or a staff account with edit access."], ["รหัสผ่านที่ใช้ล็อกอินเข้าหลังบ้าน", "The password used to log in to the back office"], ["เปลี่ยนรหัสผ่านแล้ว", "Password changed"], ["เปลี่ยนรหัสผ่าน", "Change password"], ["รหัสผ่าน", "Password"], ["ตกลง", "OK"], ["ทั้งเดือน", "Whole month"], ["วันที่ ", "Date "], ["วันนี้ไม่มีรายการรับเข้าหรือขายออก", "No stock in or sales on this day"], ["วันนี้ไม่มีรายการรับเข้า", "No stock in on this day"], ["วันนี้ไม่มีรายการขาย", "No sales on this day"], ["เลือกวันที่จากปฏิทิน", "Pick a date from the calendar"], ["เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น", "Browse photos, prices and stock for every model"], ["เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น — คุณภาพชัดเจน ติดตั้งง่าย ดูแลหลังการขาย", "Browse photos, prices and stock for every model — clear quality, easy install, after-sales care"], ["สต็อกจริง", "Live stock"], ["ดูคงเหลือได้ทันที", "See availability instantly"], ["ราคาชัดเจน", "Clear pricing"], ["บาท / กีบ", "Baht / Kip"], ["ติดต่อง่าย", "Easy contact"], ["โทร · WhatsApp", "Call · WhatsApp"], ["จุดเด่น", "Highlights"], ["โทรสอบถาม", "Call us"], ["ทั้งหมด", "All"], ["ดูรายละเอียด", "View details"], ["รายละเอียด", "Details"], ["ต่อแถว", "Per row"], ["ตั้งรหัสผ่านหลังบ้าน (อย่างน้อย 10 ตัวอักษร)", "Set back-office password (at least 10 characters)"], ["เชื่อมต่อและเริ่มใช้งาน", "Connect and start"], ["ตั้งค่าครั้งแรก: เชื่อมกับ GitHub และตั้งรหัสผ่านหลังบ้าน", "First-time setup: connect to GitHub and set the back-office password"], ["โหลดไฟล์ตั้งค่าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "Could not load the settings file. Please reopen this page."], ["ใส่รหัสผ่านเพื่อเข้าหลังบ้าน", "Enter the password to open the back office"], ["กำลังตรวจสอบ…", "Checking…"], ["ชื่อบัญชี GitHub (owner)", "GitHub account name (owner)"], ["ชื่อ repository", "Repository name"], ["โทเคน GitHub ไม่ถูกต้องหรือหมดอายุ", "GitHub token is invalid or expired"], ["โทเคน GitHub", "GitHub token"], ["โทเคนนี้เขียนข้อมูลใน repository ไม่ได้ ต้องให้สิทธิ์ Contents: Read and write", "This token cannot write to the repository. It needs Contents: Read and write."], ["GitHub ปฏิเสธ (สิทธิ์ไม่พอหรือเรียกบ่อยเกินไป) ลองใหม่ภายหลัง", "GitHub refused (not enough permission or too many requests). Try again later."], ["ไม่พบ repository หรือโทเคนไม่มีสิทธิ์ใน repository นี้", "Repository not found, or the token has no access to it"], ["ข้อมูลบน GitHub เปลี่ยนพร้อมกัน ลองอีกครั้ง", "Data on GitHub changed at the same time. Please try again."], ["เชื่อมต่อ GitHub ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่", "Could not reach GitHub. Check the internet and try again."], ["ชื่อบัญชีหรือชื่อ repository ไม่ถูกต้อง", "Invalid account or repository name"], ["ใส่โทเคน GitHub", "Enter the GitHub token"], ["รหัสผ่านต้องยาวอย่างน้อย 10 ตัวอักษร", "Password must be at least 10 characters"], ["repository นี้ตั้งค่าไว้แล้ว ใช้รหัสผ่านเดิมล็อกอินได้เลย", "This repository is already set up. Log in with the existing password."], ["มีข้อมูลเดิมอยู่แล้ว ต้องใช้รหัสผ่านเดิมของข้อมูลนั้น", "Existing data found. Use the password of that data."], ["ถอดรหัสข้อมูลไม่ได้ รหัสผ่านอาจไม่ตรงกับข้อมูลที่เก็บไว้", "Could not decrypt the data. The password may not match the stored data."], ["เปลี่ยนรหัสผ่านไม่สำเร็จ รหัสเดิมยังใช้ได้ ลองอีกครั้ง", "Could not change the password. The old one still works. Try again."], ["กำลังบันทึกขึ้น GitHub…", "Saving to GitHub…"], ["บันทึกขึ้น GitHub แล้ว", "Saved to GitHub"], ["บันทึกขึ้น GitHub ไม่สำเร็จ แตะเพื่อลองใหม่", "Could not save to GitHub. Tap to retry."], ["โหลดข้อมูลสินค้าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "Could not load the products. Please reopen this page."], ["เลือกจากแกลลอรี่", "Choose from gallery"], ["ถ่ายรูป", "Take photo"], ["ติดต่อ หรือ ทักแชท :", "Contact or chat:"], ["QR code หน้าร้าน", "Storefront QR code"], ["ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน", "Customers can scan this to view the storefront. No login needed."], ["บันทึก QR code ลงเครื่อง", "Save QR code to device"], ["บันทึก QR code แล้ว", "QR code saved"], ["คัดลอกลิงก์แล้ว", "Link copied"], ["คัดลอกลิงก์นี้", "Copy this link"], ["คัดลอกลิงก์", "Copy link"], ["บันทึกไม่สำเร็จ", "Could not save"], ["ชื่อร้าน", "Shop name"], ["โลโก้ร้าน", "Shop logo"], ["เลือกจากแกลเลอรี", "Choose from gallery"], ["ถ่ายรูปสด", "Take a photo"], ["ลบรูป", "Remove photo"], ["คำโปรยใต้ชื่อร้าน", "Tagline under shop name"], ["คำโปรยภาษาลาว", "Lao tagline"], ["คำโปรยภาษาอังกฤษ", "English tagline"], ["ช่องทางติดต่อ (Line / อื่นๆ)", "Contact (Line / other)"], ["WhatsApp (+856…)", "WhatsApp (+856…)"], ["แสดงบนหน้าร้าน ใบเสร็จและใบเสนอราคา", "Shown on the storefront, receipts and quotations"], ["เลือกโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "Logo selected. Press Save shop info to apply."], ["ลบโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "Logo removed. Press Save shop info to apply."]], "lo": [["ซื้อล่าสุด", "ຊື້ຫຼ້າສຸດ"], ["กำไร/เครื่อง", "ກຳໄລ/ເຄື່ອງ"], ["กำไร", "ກຳໄລ"], ["ขายแล้ว", "ຂາຍແລ້ວ"], ["แดชบอร์ดกล้องวงจรปิด", "ແດຊບອດກ້ອງວົງຈອນປິດ"], ["สต็อก รับเข้า ขายออก รายเดือน", "ສະຕັອກ ຮັບເຂົ້າ ຂາຍອອກ ລາຍເດືອນ"], ["เมนูหลัก", "ເມນູຫຼັກ"], ["สรุปรายเดือน", "ສະຫຼຸບລາຍເດືອນ"], ["สรุป", "ສະຫຼຸບ"], ["รับเข้า", "ຮັບເຂົ້າ"], ["ขายออก", "ຂາຍອອກ"], ["รุ่นสินค้า", "ລຸ້ນສິນຄ້າ"], ["ตั้งค่า", "ຕັ້ງຄ່າ"], ["กำลังโหลดข้อมูล…", "ກຳລັງໂຫຼດຂໍ້ມູນ…"], ["บัญชีนี้ดูข้อมูลได้อย่างเดียว ต้องมีสิทธิ์ผู้ร่วมแก้ไขจึงจะบันทึกหรือลบรายการได้", "ບັນຊີນີ້ເບິ່ງຂໍ້ມູນໄດ້ຢ່າງດຽວ ຕ້ອງມີສິດຜູ້ຮ່ວມແກ້ໄຂຈຶ່ງຈະບັນທຶກ ຫຼື ລຶບລາຍການໄດ້"], ["ภาษา", "ພາສາ"], ["เลือกภาษาที่ใช้แสดงหน้าจอ ตั้งค่าเฉพาะเครื่องนี้", "ເລືອກພາສາທີ່ໃຊ້ສະແດງໜ້າຈໍ ຕັ້ງຄ່າສະເພາະເຄື່ອງນີ້"], ["สกุลเงินและอัตราแลกเปลี่ยน", "ສະກຸນເງິນ ແລະ ອັດຕາແລກປ່ຽນ"], ["ใช้รวมยอดและกำไรในหน้าสรุปและรายการต่าง ๆ ตั้งค่านี้ใช้ร่วมกันทุกเครื่อง", "ໃຊ້ລວມຍອດ ແລະ ກຳໄລ ໃນໜ້າສະຫຼຸບ ແລະ ລາຍການຕ່າງໆ ການຕັ້ງຄ່ານີ້ໃຊ້ຮ່ວມກັນທຸກເຄື່ອງ"], ["สกุลเงินที่แสดง", "ສະກຸນເງິນທີ່ສະແດງ"], ["สกุลเงินราคาซื้อ", "ສະກຸນເງິນລາຄາຊື້"], ["สกุลเงินราคาขาย", "ສະກຸນເງິນລາຄາຂາຍ"], ["สกุลเงิน", "ສະກຸນເງິນ"], ["อัตราแลกเปลี่ยน", "ອັດຕາແລກປ່ຽນ"], ["กีบ", "ກີບ"], ["บาท", "ບາດ"], ["ยังไม่มีข้อมูล เริ่มจาก", "ຍັງບໍ່ມີຂໍ້ມູນ ເລີ່ມຈາກ"], ["หน้ารับเข้า", "ໜ້າຮັບເຂົ້າ"], ["เพื่อเพิ่มรุ่นกล้องและจำนวน แล้วบันทึกการขายที่หน้าขายออก ตัวเลขรายเดือนจะขึ้นที่นี่", "ເພື່ອເພີ່ມລຸ້ນກ້ອງ ແລະ ຈຳນວນ ແລ້ວບັນທຶກການຂາຍທີ່ໜ້າຂາຍອອກ ຕົວເລກລາຍເດືອນຈະຂຶ້ນຢູ່ນີ້"], [" รายการขาย", " ລາຍການຂາຍ"], [" รายการรับเข้า", " ລາຍການຮັບເຂົ້າ"], ["ยอดขายรวม", "ຍອດຂາຍລວມ"], ["ราคาขายทั้งหมดของเดือน", "ລາຄາຂາຍທັງໝົດຂອງເດືອນ"], ["ซื้อเข้ารวม", "ຊື້ເຂົ້າລວມ"], ["ราคาซื้อทั้งหมดของเดือน", "ລາຄາຊື້ທັງໝົດຂອງເດືອນ"], ["กำไรขั้นต้นจากที่ขาย (ยอดขาย − ต้นทุนเฉลี่ยรุ่นนั้น)", "ກຳໄລຂັ້ນຕົ້ນຈາກທີ່ຂາຍ (ຍອດຂາຍ − ຕົ້ນທຶນສະເລ່ຍຂອງລຸ້ນນັ້ນ)"], ["ยอดขายเทียบต้นทุนซื้อเข้า 6 เดือนล่าสุด", "ຍອດຂາຍທຽບຕົ້ນທຶນຊື້ເຂົ້າ 6 ເດືອນຫຼ້າສຸດ"], ["ยังไม่มียอดขายหรือการซื้อเข้าใน 6 เดือนนี้", "ຍັງບໍ່ມີຍອດຂາຍ ຫຼື ການຊື້ເຂົ້າໃນ 6 ເດືອນນີ້"], ["6 เดือนล่าสุด", "6 ເດືອນຫຼ້າສຸດ"], [" · ขาย ", " · ຂາຍ "], [" · ซื้อเข้า ", " · ຊື້ເຂົ້າ "], ["ยอดขาย", "ຍອດຂາຍ"], ["ซื้อเข้า", "ຊື້ເຂົ້າ"], ["แต่ละรุ่นใน", "ແຕ່ລະລຸ້ນໃນ "], ["รับเข้า (เครื่อง)", "ຮັບເຂົ້າ (ເຄື່ອງ)"], ["ขายออก (เครื่อง)", "ຂາຍອອກ (ເຄື່ອງ)"], ["รุ่น", "ລຸ້ນ"], ["รวม", "ລວມ"], ["เดือนนี้ยังไม่มีรายการรับเข้าหรือขายออก", "ເດືອນນີ້ຍັງບໍ່ມີລາຍການຮັບເຂົ້າ ຫຼື ຂາຍອອກ"], ["เดือนก่อนหน้า", "ເດືອນກ່ອນ"], ["เดือนถัดไป", "ເດືອນຖັດໄປ"], ["เลือกเดือนจากปฏิทิน", "ເລືອກເດືອນຈາກປະຕິທິນ"], ["เดือนนี้", "ເດືອນນີ້"], ["แตะรูปสินค้าที่มีอยู่เพื่อเพิ่มจำนวน หรือกด “สินค้าใหม่” เพื่อเพิ่มรุ่นพร้อมรูป จะได้ไม่พิมพ์ชื่อซ้ำ", "ແຕະຮູບສິນຄ້າທີ່ມີຢູ່ເພື່ອເພີ່ມຈຳນວນ ຫຼື ກົດ “ສິນຄ້າໃໝ່” ເພື່ອເພີ່ມລຸ້ນພ້ອມຮູບ ຈະໄດ້ບໍ່ຕ້ອງພິມຊື່ຊ້ຳ"], ["เลือกสินค้าที่ขาย", "ເລືອກສິນຄ້າທີ່ຂາຍ"], ["เลือกสินค้า", "ເລືອກສິນຄ້າ"], ["สินค้าใหม่", "ສິນຄ້າໃໝ່"], ["เพิ่มรุ่นพร้อมรูป", "ເພີ່ມລຸ້ນພ້ອມຮູບ"], ["ถ่ายรูป / เลือกรูปสินค้า", "ຖ່າຍຮູບ / ເລືອກຮູບສິນຄ້າ"], ["เปลี่ยนรูปสินค้า (ไม่บังคับ)", "ປ່ຽນຮູບສິນຄ້າ (ບໍ່ບັງຄັບ)"], ["เพิ่มรูปสินค้า (ไม่บังคับ)", "ເພີ່ມຮູບສິນຄ້າ (ບໍ່ບັງຄັບ)"], ["เลือกรูปแล้ว แตะเพื่อเปลี่ยน", "ເລືອກຮູບແລ້ວ ແຕະເພື່ອປ່ຽນ"], ["ชื่อรุ่นสินค้า", "ຊື່ລຸ້ນສິນຄ້າ"], ["ชื่อรุ่น", "ຊື່ລຸ້ນ"], ["เช่น ประกัน 2 ปี, หมุนได้, โทออกได้, ซื้อมาจากร้านไหน ฯลฯ", "ເຊັ່ນ ປະກັນ 2 ປີ, ໝູນໄດ້, ໂທອອກໄດ້, ຊື້ມາຈາກຮ້ານໃດ ແລະ ອື່ນໆ"], ["เช่น", "ເຊັ່ນ"], ["เลือกชนิด", "ເລືອກປະເພດ"], ["ชนิดและสเปกจะแสดงตรงนี้", "ປະເພດ ແລະ ສະເປັກຈະສະແດງຢູ່ນີ້"], ["ชนิด", "ປະເພດ"], ["โดม", "ໂດມ"], ["บูลเล็ต", "ບູເລັດ"], ["PTZ หมุนได้", "PTZ ໝູນໄດ້"], ["ไร้สาย Wi-Fi", "ໄຮ້ສາຍ Wi-Fi"], ["เครื่องบันทึก DVR/NVR", "ເຄື່ອງບັນທຶກ DVR/NVR"], ["อื่น ๆ", "ອື່ນໆ"], ["สเปก", "ສະເປັກ"], ["ไม่บังคับ", "ບໍ່ບັງຄັບ"], ["โทออกได้", "ໂທອອກໄດ້"], ["ยี่ห้อ", "ຍີ່ຫໍ້"], ["รหัสสินค้า", "ລະຫັດສິນຄ້າ"], ["บาร์โค้ด", "ບາໂຄດ"], ["รายละเอียดเพิ่มเติม", "ລາຍລະອຽດເພີ່ມເຕີມ"], ["ซื้อจาก", "ຊື້ຈາກ"], ["วันที่รับเข้า", "ວັນທີຮັບເຂົ້າ"], ["จำนวนที่รับเข้า (เครื่อง)", "ຈຳນວນທີ່ຮັບເຂົ້າ (ເຄື່ອງ)"], ["ราคาซื้อ/เครื่อง", "ລາຄາຊື້/ເຄື່ອງ"], ["ราคาขาย/เครื่อง", "ລາຄາຂາຍ/ເຄື່ອງ"], ["บันทึกรับเข้า", "ບັນທຶກຮັບເຂົ້າ"], ["ยกเลิก", "ຍົກເລີກ"], ["อัปเดตสินค้า", "ອັບເດດສິນຄ້າ"], ["ไม่ใส่จำนวน = อัปเดตราคาขายหรือรูปของรุ่นนี้อย่างเดียว", "ບໍ່ໃສ່ຈຳນວນ = ອັບເດດລາຄາຂາຍ ຫຼື ຮູບຂອງລຸ້ນນີ້ຢ່າງດຽວ"], ["รวมต้นทุน", "ຕົ້ນທຶນລວມ"], ["(เดิม ", "(ເດີມ "], ["(ตอนนี้)", "(ຕອນນີ້)"], ["ตามที่รับเข้า", "ຕາມທີ່ຮັບເຂົ້າ"], ["มีรุ่นนี้อยู่แล้ว แตะรูปสินค้าด้านบนเพื่อเพิ่มจำนวนแทน", "ມີລຸ້ນນີ້ຢູ່ແລ້ວ ແຕະຮູບສິນຄ້າດ້ານເທິງເພື່ອເພີ່ມຈຳນວນແທນ"], ["มีรุ่นนี้อยู่แล้ว", "ມີລຸ້ນນີ້ຢູ່ແລ້ວ"], ["แตะเพื่อเพิ่มจำนวนให้รุ่นนี้", "ແຕະເພື່ອເພີ່ມຈຳນວນໃຫ້ລຸ້ນນີ້"], ["เลือกวันที่รับเข้า", "ເລືອກວັນທີຮັບເຂົ້າ"], ["กรอกชื่อรุ่นกล้อง", "ໃສ່ຊື່ລຸ້ນກ້ອງ"], ["กรอกจำนวนที่รับเข้า หรือใส่ราคาขายใหม่ หรือเลือกรูป เพื่ออัปเดตสินค้า", "ໃສ່ຈຳນວນທີ່ຮັບເຂົ້າ ຫຼື ໃສ່ລາຄາຂາຍໃໝ່ ຫຼື ເລືອກຮູບ ເພື່ອອັບເດດສິນຄ້າ"], ["จำนวนต้องเป็นเลขเต็มตั้งแต่ 1 เครื่องขึ้นไป", "ຈຳນວນຕ້ອງເປັນເລກເຕັມ ຕັ້ງແຕ່ 1 ເຄື່ອງຂຶ້ນໄປ"], ["กรอกราคาซื้อต่อเครื่อง", "ໃສ່ລາຄາຊື້ຕໍ່ເຄື່ອງ"], ["ราคาขายต้องไม่ติดลบ", "ລາຄາຂາຍຕ້ອງບໍ່ຕິດລົບ"], ["กำลังอัปโหลดรูป…", "ກຳລັງອັບໂຫຼດຮູບ…"], ["อัปเดตสินค้าแล้ว", "ອັບເດດສິນຄ້າແລ້ວ"], ["บันทึกรับเข้าแล้ว", "ບັນທຶກຮັບເຂົ້າແລ້ວ:"], ["อัปโหลดรูปไม่สำเร็จ ลองเลือกรูปใหม่ หรือกดลบรูปแล้วบันทึกโดยไม่ใส่รูป", "ອັບໂຫຼດຮູບບໍ່ສຳເລັດ ລອງເລືອກຮູບໃໝ່ ຫຼື ລຶບຮູບແລ້ວບັນທຶກໂດຍບໍ່ໃສ່ຮູບ"], ["เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น", "ເປີດຮູບນີ້ບໍ່ໄດ້ ລອງເລືອກຮູບອື່ນ"], ["แตะรูปสินค้าที่ขาย ระบบเติมราคาขายให้และลดจำนวนคงเหลือหลังบันทึก", "ແຕະຮູບສິນຄ້າທີ່ຂາຍ ລະບົບຈະຕື່ມລາຄາຂາຍໃຫ້ ແລະ ຫຼຸດຈຳນວນຄົງເຫຼືອຫຼັງບັນທຶກ"], ["ยังไม่มีรุ่นในสต็อก", "ຍັງບໍ່ມີລຸ້ນໃນສະຕັອກ."], ["เพิ่มที่หน้ารับเข้า", "ເພີ່ມທີ່ໜ້າຮັບເຂົ້າ"], ["ก่อนบันทึกการขาย", "ກ່ອນບັນທຶກການຂາຍ."], ["วันที่ขาย", "ວັນທີຂາຍ"], ["จำนวนที่ขาย (เครื่อง)", "ຈຳນວນທີ່ຂາຍ (ເຄື່ອງ)"], ["ลูกค้า", "ລູກຄ້າ"], ["บันทึกการขายแล้ว", "ບັນທຶກການຂາຍແລ້ວ:"], ["บันทึกการขาย", "ບັນທຶກການຂາຍ"], ["สต็อกคงเหลือ", "ສະຕັອກຄົງເຫຼືອ"], [" เครื่อง ขายเกินไม่ได้", " ເຄື່ອງ. ຂາຍເກີນບໍ່ໄດ້."], [" · คงเหลือหลังขาย ", " · ຄົງເຫຼືອຫຼັງຂາຍ "], ["เลือกรุ่นกล้อง", "ເລືອກລຸ້ນກ້ອງ"], ["เลือกวันที่ขาย", "ເລືອກວັນທີຂາຍ"], ["กรอกราคาขายต่อเครื่อง", "ໃສ່ລາຄາຂາຍຕໍ່ເຄື່ອງ"], ["เลือกวันที่", "ເລືອກວັນທີ"], ["เดือนนี้ยังไม่มีรายการรับเข้า", "ເດືອນນີ້ຍັງບໍ່ມີລາຍການຮັບເຂົ້າ"], ["เดือนนี้ยังไม่มีรายการขาย", "ເດືອນນີ້ຍັງບໍ່ມີລາຍການຂາຍ"], [" รายการ · รับเข้า ", " ລາຍການ · ຮັບເຂົ້າ "], [" รายการ · ขายออก ", " ລາຍການ · ຂາຍອອກ "], [" เครื่อง · ซื้อรวม ", " ເຄື່ອງ · ຊື້ລວມ "], [" เครื่อง · ยอดขายรวม ", " ເຄື່ອງ · ຍອດຂາຍລວມ "], [" รายการ", " ລາຍການ"], ["ยืนยันลบ", "ຢືນຢັນລຶບ"], ["ลบข้อมูลตัวอย่างแล้ว", "ລຶບຂໍ້ມູນຕົວຢ່າງແລ້ວ"], ["ลบข้อมูลตัวอย่าง (", "ລຶບຂໍ້ມູນຕົວຢ່າງ ("], ["ลบรายการแล้ว", "ລຶບລາຍການແລ້ວ"], ["ลบ", "ລຶບ"], ["ข้อมูลตัวอย่าง", "ຂໍ້ມູນຕົວຢ່າງ"], ["ตัวเลขที่เห็นเป็นตัวอย่าง ลบออกก่อนเริ่มใช้งานจริง", "ຕົວເລກທີ່ເຫັນເປັນຕົວຢ່າງ ລຶບອອກກ່ອນເລີ່ມໃຊ້ງານຈິງ"], ["ตัวอย่าง", "ຕົວຢ່າງ"], ["ค้นหารุ่น", "ຄົ້ນຫາລຸ້ນ"], [" รุ่น · คงเหลือรวม ", " ລຸ້ນ · ຄົງເຫຼືອລວມ "], ["ยังไม่มีรุ่นสินค้า", "ຍັງບໍ່ມີລຸ້ນສິນຄ້າ."], ["แล้วรุ่นจะขึ้นที่นี่พร้อมรูปและราคา", "ແລ້ວລຸ້ນຈະຂຶ້ນຢູ່ນີ້ພ້ອມຮູບ ແລະ ລາຄາ."], ["ไม่พบรุ่นที่ตรงกับคำค้น", "ບໍ່ພົບລຸ້ນທີ່ກົງກັບຄຳຄົ້ນຫາ"], ["ดูรูปและรายละเอียด", "ເບິ່ງຮູບ ແລະ ລາຍລະອຽດ"], ["รายละเอียดสินค้า", "ລາຍລະອຽດສິນຄ້າ"], ["จำนวนไม่ตรง", "ຈຳນວນບໍ່ຕົງ"], ["ใกล้หมด", "ໃກ້ໝົດ"], ["หมด", "ໝົດ"], ["มีของ", "ມີຂອງ"], ["ราคาขาย", "ລາຄາຂາຍ"], ["ราคา", "ລາຄາ"], ["คงเหลือ", "ຄົງເຫຼືອ"], ["เครื่อง", "ເຄື່ອງ"], ["ปฏิทิน", "ປະຕິທິນ"], ["เลือกเดือนและปี", "ເລືອກເດືອນ ແລະ ປີ"], ["ปีก่อนหน้า", "ປີກ່ອນ"], ["ปีถัดไป", "ປີຖັດໄປ"], ["วันนี้", "ມື້ນີ້"], ["ปิด", "ປິດ"], ["บัญชีนี้บันทึกข้อมูลไม่ได้ ต้องมีสิทธิ์ผู้ร่วมแก้ไข", "ບັນຊີນີ້ບັນທຶກຂໍ້ມູນບໍ່ໄດ້ ຕ້ອງມີສິດຜູ້ຮ່ວມແກ້ໄຂ"], ["บันทึกไม่สำเร็จ ลองอีกครั้ง", "ບັນທຶກບໍ່ສຳເລັດ ລອງອີກຄັ້ງ"], ["ยังเชื่อมต่อข้อมูลไม่ได้ ตัวเลขที่เห็นอาจไม่ใช่ล่าสุด", "ຍັງເຊື່ອມຕໍ່ຂໍ້ມູນບໍ່ໄດ້ ຕົວເລກທີ່ເຫັນອາດບໍ່ແມ່ນຫຼ້າສຸດ"], ["เปิดแดชบอร์ดนี้ในแอป Claude ที่ลงชื่อเข้าใช้แล้วจึงจะดูและบันทึกข้อมูลได้", "ເປີດແດຊບອດນີ້ໃນແອັບ Claude ທີ່ລົງຊື່ເຂົ້າໃຊ້ແລ້ວ ຈຶ່ງຈະເບິ່ງ ແລະ ບັນທຶກຂໍ້ມູນໄດ້"], ["สิทธิ์เข้าถึงข้อมูลถูกยกเลิก", "ສິດເຂົ້າເຖິງຂໍ້ມູນຖືກຍົກເລີກ"], ["อ่านข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "ອ່ານຂໍ້ມູນບໍ່ສຳເລັດ ລອງເປີດໜ້ານີ້ໃໝ່"], ["ราคาซื้อเป็นเงินบาท", "ລາຄາຊື້ເປັນເງິນບາດ"], ["ราคาซื้อเป็นเงินกีบ", "ລາຄາຊື້ເປັນເງິນກີບ"], ["ราคาขายเป็นเงินบาท", "ລາຄາຂາຍເປັນເງິນບາດ"], ["ราคาขายเป็นเงินกีบ", "ລາຄາຂາຍເປັນເງິນກີບ"], ["เว้นว่าง = คำนวณจากอัตราแลกเปลี่ยน", "ປ່ອຍວ່າງ = ຄິດໄລ່ຈາກອັດຕາແລກປ່ຽນ"], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน ต้องล็อกอินด้วยบัญชีที่มีสิทธิ์แก้ไขจึงจะเข้าได้ ตอนนี้บัญชีของคุณยังไม่มีสิทธิ์", "ຫຼັງບ້ານສຳລັບເຈົ້າຂອງຮ້ານ ແລະ ພະນັກງານ ຕ້ອງລັອກອິນດ້ວຍບັນຊີທີ່ມີສິດແກ້ໄຂຈຶ່ງຈະເຂົ້າໄດ້ ຕອນນີ້ບັນຊີຂອງທ່ານຍັງບໍ່ມີສິດ"], ["เข้าสู่ระบบหลังบ้าน", "ເຂົ້າສູ່ລະບົບຫຼັງບ້ານ"], ["กำลังตรวจสอบสิทธิ์…", "ກຳລັງກວດສອບສິດ…"], ["กลับหน้าบ้าน", "ກັບໜ້າບ້ານ"], ["ตรวจสอบอีกครั้ง", "ກວດສອບອີກຄັ້ງ"], ["หลังบ้าน", "ຫຼັງບ້ານ"], ["หน้าบ้าน", "ໜ້າບ້ານ"], ["กล้องวงจรปิด", "ກ້ອງວົງຈອນປິດ"], ["รายเดือนของปี ", "ລາຍເດືອນຂອງປີ "], ["แต่ละรุ่นในปี ", "ແຕ່ລະລຸ້ນໃນປີ "], ["รายเดือน", "ລາຍເດືອນ"], ["รายปี", "ລາຍປີ"], ["ปีนี้", "ປີນີ້"], ["เดือน", "ເດືອນ"], ["ค้างชำระทั้งหมด", "ຄ້າງຊຳລະທັງໝົດ"], ["ค้างชำระ", "ຄ້າງຊຳລະ"], ["ชำระแล้ว", "ຊຳລະແລ້ວ"], ["รับเงินเดือนนี้ เงินสด / โอนเงิน", "ຮັບເງິນເດືອນນີ້ ເງິນສົດ / ໂອນເງິນ"], ["เงินสด", "ເງິນສົດ"], ["โอนเงิน", "ໂອນເງິນ"], ["สถานะการชำระ", "ສະຖານະການຊຳລະ"], ["ช่องทางชำระ", "ຊ່ອງທາງຊຳລະ"], ["แก้ไขรายการรับเข้า", "ແກ້ໄຂລາຍການຮັບເຂົ້າ"], ["แก้ไขรายการขาย", "ແກ້ໄຂລາຍການຂາຍ"], ["บันทึกการแก้ไขแล้ว", "ບັນທຶກການແກ້ໄຂແລ້ວ"], ["บันทึกการแก้ไข", "ບັນທຶກການແກ້ໄຂ"], ["แก้ไข", "ແກ້ໄຂ"], ["แก้แล้วสต็อกจะติดลบ (ขายไปแล้วมากกว่าจำนวนนี้)", "ແກ້ແລ້ວສະຕັອກຈະຕິດລົບ (ຂາຍໄປແລ້ວຫຼາຍກວ່າຈຳນວນນີ້)"], ["บันทึกการรับเงินแล้ว", "ບັນທຶກການຮັບເງິນແລ້ວ"], ["รับเงินแล้ว", "ຮັບເງິນແລ້ວ"], ["ใบเสร็จรับเงิน", "ໃບຮັບເງິນ"], ["ใบเสร็จ", "ໃບຮັບເງິນ"], ["ใบเสนอราคา", "ໃບສະເໜີລາຄາ"], ["สร้างใบเสนอราคา", "ສ້າງໃບສະເໜີລາຄາ"], ["เลือกสินค้าและใส่ราคาอย่างน้อย 1 รายการ", "ເລືອກສິນຄ້າ ແລະ ໃສ່ລາຄາຢ່າງໜ້ອຍ 1 ລາຍການ"], ["+ เพิ่มรายการ", "+ ເພີ່ມລາຍການ"], ["ชื่อลูกค้า", "ຊື່ລູກຄ້າ"], ["รายการ", "ລາຍການ"], ["จำนวน", "ຈຳນວນ"], ["ราคา/เครื่อง", "ລາຄາ/ເຄື່ອງ"], ["รวมทั้งสิ้น", "ລວມທັງສິ້ນ"], ["เลขที่", "ເລກທີ່"], ["วันที่", "ວັນທີ"], ["ขอบคุณที่ใช้บริการ", "ຂອບໃຈທີ່ໃຊ້ບໍລິການ"], ["ราคานี้อาจเปลี่ยนแปลงได้ กรุณาสอบถามก่อนสั่งซื้อ", "ລາຄານີ້ອາດປ່ຽນແປງໄດ້ ກະລຸນາສອບຖາມກ່ອນສັ່ງຊື້"], ["พิมพ์ไม่ได้ในมุมมองนี้ ลองบันทึกเป็นไฟล์แล้วเปิดพิมพ์", "ພິມບໍ່ໄດ້ໃນມຸມມອງນີ້ ລອງບັນທຶກເປັນໄຟລ໌ແລ້ວເປີດພິມ"], ["บันทึกเป็นไฟล์", "ບັນທຶກເປັນໄຟລ໌"], ["พิมพ์", "ພິມ"], ["ข้อมูลร้าน", "ຂໍ້ມູນຮ້ານ"], ["แสดงบนใบเสร็จและใบเสนอราคา", "ສະແດງເທິງໃບຮັບເງິນ ແລະ ໃບສະເໜີລາຄາ"], ["เบอร์โทร", "ເບີໂທ"], ["ที่อยู่", "ທີ່ຢູ່"], ["บันทึกข้อมูลร้านแล้ว", "ບັນທຶກຂໍ້ມູນຮ້ານແລ້ວ"], ["บันทึกข้อมูลร้าน", "ບັນທຶກຂໍ້ມູນຮ້ານ"], ["ส่งออกและสำรองข้อมูล", "ສົ່ງອອກ ແລະ ສຳຮອງຂໍ້ມູນ"], ["ไฟล์ CSV เปิดด้วย Excel ได้ ส่วนไฟล์สำรองใช้นำข้อมูลกลับเข้ามาภายหลัง", "ໄຟລ໌ CSV ເປີດດ້ວຍ Excel ໄດ້ ສ່ວນໄຟລ໌ສຳຮອງໃຊ້ນຳຂໍ້ມູນກັບເຂົ້າມາພາຍຫຼັງ"], ["ส่งออกรายการขาย (CSV)", "ສົ່ງອອກລາຍການຂາຍ (CSV)"], ["ส่งออกรายการรับเข้า (CSV)", "ສົ່ງອອກລາຍການຮັບເຂົ້າ (CSV)"], ["ส่งออกสต็อกคงเหลือ (CSV)", "ສົ່ງອອກສະຕັອກຄົງເຫຼືອ (CSV)"], ["ส่งออกสรุปรายปี (CSV)", "ສົ່ງອອກສະຫຼຸບລາຍປີ (CSV)"], ["ดาวน์โหลดไฟล์สำรองข้อมูล", "ດາວໂຫຼດໄຟລ໌ສຳຮອງຂໍ້ມູນ"], ["นำเข้าไฟล์สำรองข้อมูล", "ນຳເຂົ້າໄຟລ໌ສຳຮອງຂໍ້ມູນ"], ["ยืนยันนำเข้าข้อมูล", "ຢືນຢັນນຳເຂົ້າຂໍ້ມູນ"], ["พบไฟล์สำรอง:", "ພົບໄຟລ໌ສຳຮອງ:"], ["ข้อมูลที่มีอยู่แล้วจะถูกแทนที่ด้วยข้อมูลในไฟล์ (ไม่ลบรายการอื่น)", "ຂໍ້ມູນທີ່ມີຢູ່ແລ້ວຈະຖືກແທນທີ່ດ້ວຍຂໍ້ມູນໃນໄຟລ໌ (ບໍ່ລຶບລາຍການອື່ນ)"], ["ไฟล์นี้ไม่ใช่ไฟล์สำรองของ TK STORE", "ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ສຳຮອງຂອງ TK STORE"], ["กำลังนำเข้า ", "ກຳລັງນຳເຂົ້າ "], ["นำเข้าข้อมูลแล้ว ", "ນຳເຂົ້າຂໍ້ມູນແລ້ວ "], ["นำเข้าข้อมูลแล้ว", "ນຳເຂົ້າຂໍ້ມູນແລ້ວ"], ["นำเข้าไม่สำเร็จ (", "ນຳເຂົ້າບໍ່ສຳເລັດ ("], ["ลองอีกครั้ง", "ລອງອີກຄັ້ງ"], ["บันทึกไฟล์แล้ว", "ບັນທຶກໄຟລ໌ແລ້ວ"], ["บันทึกไฟล์ไม่สำเร็จ", "ບັນທຶກໄຟລ໌ບໍ່ສຳເລັດ"], ["บันทึกไฟล์ไม่ได้ในมุมมองนี้", "ບັນທຶກໄຟລ໌ບໍ່ໄດ້ໃນມຸມມອງນີ້"], ["ราคาซื้อสกุลอื่น", "ລາຄາຊື້ (ສະກຸນອື່ນ)"], ["ราคาขายสกุลอื่น", "ລາຄາຂາຍ (ສະກຸນອື່ນ)"], ["ราคาซื้อ", "ລາຄາຊື້"], ["ช่องทาง", "ຊ່ອງທາງ"], ["รหัส", "ລະຫັດ"], ["หมายเหตุ", "ໝາຍເຫດ"], ["ปี ", "ປີ "], ["ล็อกอิน", "ເຂົ້າສູ່ລະບົບ"], ["ออกจากระบบ", "ອອກຈາກລະບົບ"], ["รหัสผ่านปัจจุบัน", "ລະຫັດຜ່ານປັດຈຸບັນ"], ["ยืนยันรหัสผ่านใหม่", "ຢືນຢັນລະຫັດຜ່ານໃໝ່"], ["รหัสผ่านใหม่", "ລະຫັດຜ່ານໃໝ່"], ["ตั้งรหัสผ่านใหม่", "ຕັ້ງລະຫັດຜ່ານໃໝ່"], ["ยืนยันรหัสผ่าน", "ຢືນຢັນລະຫັດຜ່ານ"], ["รหัสผ่านไม่ถูกต้อง", "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ"], ["รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร", "ລະຫັດຜ່ານຕ້ອງຍາວຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ"], ["รหัสผ่านสองช่องไม่ตรงกัน", "ລະຫັດຜ່ານສອງຊ່ອງບໍ່ກົງກັນ"], ["ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่", "ລອງຜິດຫຼາຍຄັ້ງ ລໍຖ້າຈັກໜ່ອຍແລ້ວລອງໃໝ່"], ["ตั้งรหัสผ่านและเข้าสู่ระบบ", "ຕັ້ງລະຫັດຜ່ານ ແລະ ເຂົ້າສູ່ລະບົບ"], ["ตั้งรหัสผ่านครั้งแรก รหัสนี้ใช้ล็อกอินเข้าหลังบ้านทุกครั้ง", "ຕັ້ງລະຫັດຜ່ານຄັ້ງທຳອິດ ລະຫັດນີ້ໃຊ້ເຂົ້າຫຼັງບ້ານທຸກຄັ້ງ"], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน กรอกรหัสผ่านเพื่อเข้าสู่ระบบ", "ຫຼັງບ້ານສຳລັບເຈົ້າຂອງຮ້ານ ແລະ ພະນັກງານ ໃສ່ລະຫັດຜ່ານເພື່ອເຂົ້າສູ່ລະບົບ"], ["บัญชีนี้ไม่มีสิทธิ์เข้าหลังบ้าน ต้องเปิดด้วยบัญชีเจ้าของร้านหรือพนักงานที่ได้รับสิทธิ์แก้ไข", "ບັນຊີນີ້ບໍ່ມີສິດເຂົ້າຫຼັງບ້ານ ຕ້ອງເປີດດ້ວຍບັນຊີເຈົ້າຂອງຮ້ານ ຫຼື ພະນັກງານທີ່ໄດ້ຮັບສິດແກ້ໄຂ"], ["รหัสผ่านที่ใช้ล็อกอินเข้าหลังบ้าน", "ລະຫັດຜ່ານທີ່ໃຊ້ເຂົ້າຫຼັງບ້ານ"], ["เปลี่ยนรหัสผ่านแล้ว", "ປ່ຽນລະຫັດຜ່ານແລ້ວ"], ["เปลี่ยนรหัสผ่าน", "ປ່ຽນລະຫັດຜ່ານ"], ["รหัสผ่าน", "ລະຫັດຜ່ານ"], ["ตกลง", "ຕົກລົງ"], ["ทั้งเดือน", "ທັງເດືອນ"], ["วันที่ ", "ວັນທີ "], ["วันนี้ไม่มีรายการรับเข้าหรือขายออก", "ມື້ນີ້ບໍ່ມີລາຍການຮັບເຂົ້າ ຫຼື ຂາຍອອກ"], ["วันนี้ไม่มีรายการรับเข้า", "ມື້ນີ້ບໍ່ມີລາຍການຮັບເຂົ້າ"], ["วันนี้ไม่มีรายการขาย", "ມື້ນີ້ບໍ່ມີລາຍການຂາຍ"], ["เลือกวันที่จากปฏิทิน", "ເລືອກວັນທີຈາກປະຕິທິນ"], ["เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น", "ເລືອກເບິ່ງຮູບ ລາຄາ ແລະ ຈຳນວນຄົງເຫຼືອຂອງແຕ່ລະລຸ້ນ"], ["เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น — คุณภาพชัดเจน ติดตั้งง่าย ดูแลหลังการขาย", "ເລືອກເບິ່ງຮູບ ລາຄາ ແລະ ຈຳນວນຄົງເຫຼືອຂອງແຕ່ລະລຸ້ນ — ຄຸນນະພາບຊັດເຈນ ຕິດຕັ້ງງ່າຍ ດູແລຫຼັງການຂາຍ"], ["สต็อกจริง", "ສະຕັອກຈິງ"], ["ดูคงเหลือได้ทันที", "ເບິ່ງຄົງເຫຼືອໄດ້ທັນທີ"], ["ราคาชัดเจน", "ລາຄາຊັດເຈນ"], ["บาท / กีบ", "ບາດ / ກີບ"], ["ติดต่อง่าย", "ຕິດຕໍ່ງ່າຍ"], ["โทร · WhatsApp", "ໂທ · WhatsApp"], ["จุดเด่น", "ຈຸດເດັ່ນ"], ["โทรสอบถาม", "ໂທສອບຖາມ"], ["ทั้งหมด", "ທັງໝົດ"], ["ดูรายละเอียด", "ເບິ່ງລາຍລະອຽດ"], ["รายละเอียด", "ລາຍລະອຽດ"], ["ต่อแถว", "ຕໍ່ແຖວ"], ["ตั้งรหัสผ่านหลังบ้าน (อย่างน้อย 10 ตัวอักษร)", "ຕັ້ງລະຫັດຜ່ານຫຼັງບ້ານ (ຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ)"], ["เชื่อมต่อและเริ่มใช้งาน", "ເຊື່ອມຕໍ່ ແລະ ເລີ່ມໃຊ້ງານ"], ["ตั้งค่าครั้งแรก: เชื่อมกับ GitHub และตั้งรหัสผ่านหลังบ้าน", "ຕັ້ງຄ່າຄັ້ງທຳອິດ: ເຊື່ອມກັບ GitHub ແລະ ຕັ້ງລະຫັດຜ່ານຫຼັງບ້ານ"], ["โหลดไฟล์ตั้งค่าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "ໂຫຼດໄຟລ໌ຕັ້ງຄ່າບໍ່ສຳເລັດ ລອງເປີດໜ້ານີ້ໃໝ່"], ["ใส่รหัสผ่านเพื่อเข้าหลังบ้าน", "ໃສ່ລະຫັດຜ່ານເພື່ອເຂົ້າຫຼັງບ້ານ"], ["กำลังตรวจสอบ…", "ກຳລັງກວດສອບ…"], ["ชื่อบัญชี GitHub (owner)", "ຊື່ບັນຊີ GitHub (owner)"], ["ชื่อ repository", "ຊື່ repository"], ["โทเคน GitHub ไม่ถูกต้องหรือหมดอายุ", "ໂທເຄັນ GitHub ບໍ່ຖືກຕ້ອງ ຫຼື ໝົດອາຍຸ"], ["โทเคน GitHub", "ໂທເຄັນ GitHub"], ["โทเคนนี้เขียนข้อมูลใน repository ไม่ได้ ต้องให้สิทธิ์ Contents: Read and write", "ໂທເຄັນນີ້ຂຽນຂໍ້ມູນໃນ repository ບໍ່ໄດ້ ຕ້ອງໃຫ້ສິດ Contents: Read and write"], ["GitHub ปฏิเสธ (สิทธิ์ไม่พอหรือเรียกบ่อยเกินไป) ลองใหม่ภายหลัง", "GitHub ປະຕິເສດ (ສິດບໍ່ພໍ ຫຼື ເອີ້ນເລື້ອຍເກີນໄປ) ລອງໃໝ່ພາຍຫຼັງ"], ["ไม่พบ repository หรือโทเคนไม่มีสิทธิ์ใน repository นี้", "ບໍ່ພົບ repository ຫຼື ໂທເຄັນບໍ່ມີສິດໃນ repository ນີ້"], ["ข้อมูลบน GitHub เปลี่ยนพร้อมกัน ลองอีกครั้ง", "ຂໍ້ມູນໃນ GitHub ປ່ຽນພ້ອມກັນ ລອງອີກຄັ້ງ"], ["เชื่อมต่อ GitHub ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่", "ເຊື່ອມຕໍ່ GitHub ບໍ່ສຳເລັດ ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່"], ["ชื่อบัญชีหรือชื่อ repository ไม่ถูกต้อง", "ຊື່ບັນຊີ ຫຼື ຊື່ repository ບໍ່ຖືກຕ້ອງ"], ["ใส่โทเคน GitHub", "ໃສ່ໂທເຄັນ GitHub"], ["รหัสผ่านต้องยาวอย่างน้อย 10 ตัวอักษร", "ລະຫັດຜ່ານຕ້ອງຍາວຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ"], ["repository นี้ตั้งค่าไว้แล้ว ใช้รหัสผ่านเดิมล็อกอินได้เลย", "repository ນີ້ຕັ້ງຄ່າໄວ້ແລ້ວ ໃຊ້ລະຫັດຜ່ານເດີມເຂົ້າໄດ້ເລີຍ"], ["มีข้อมูลเดิมอยู่แล้ว ต้องใช้รหัสผ่านเดิมของข้อมูลนั้น", "ມີຂໍ້ມູນເດີມຢູ່ແລ້ວ ຕ້ອງໃຊ້ລະຫັດຜ່ານເດີມຂອງຂໍ້ມູນນັ້ນ"], ["ถอดรหัสข้อมูลไม่ได้ รหัสผ่านอาจไม่ตรงกับข้อมูลที่เก็บไว้", "ຖອດລະຫັດຂໍ້ມູນບໍ່ໄດ້ ລະຫັດຜ່ານອາດບໍ່ກົງກັບຂໍ້ມູນທີ່ເກັບໄວ້"], ["เปลี่ยนรหัสผ่านไม่สำเร็จ รหัสเดิมยังใช้ได้ ลองอีกครั้ง", "ປ່ຽນລະຫັດຜ່ານບໍ່ສຳເລັດ ລະຫັດເດີມຍັງໃຊ້ໄດ້ ລອງອີກຄັ້ງ"], ["กำลังบันทึกขึ้น GitHub…", "ກຳລັງບັນທຶກຂຶ້ນ GitHub…"], ["บันทึกขึ้น GitHub แล้ว", "ບັນທຶກຂຶ້ນ GitHub ແລ້ວ"], ["บันทึกขึ้น GitHub ไม่สำเร็จ แตะเพื่อลองใหม่", "ບັນທຶກຂຶ້ນ GitHub ບໍ່ສຳເລັດ ແຕະເພື່ອລອງໃໝ່"], ["โหลดข้อมูลสินค้าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "ໂຫຼດຂໍ້ມູນສິນຄ້າບໍ່ສຳເລັດ ລອງເປີດໜ້ານີ້ໃໝ່"], ["เลือกจากแกลลอรี่", "ເລືອກຈາກແກລເລີຣີ"], ["ถ่ายรูป", "ຖ່າຍຮູບ"], ["ติดต่อ หรือ ทักแชท :", "ຕິດຕໍ່ ຫຼື ທັກແຊັດ :"], ["QR code หน้าร้าน", "QR code ໜ້າຮ້ານ"], ["ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน", "ໃຫ້ລູກຄ້າສະແກນເພື່ອເບິ່ງສິນຄ້າໜ້າຮ້ານ ບໍ່ຕ້ອງລັອກອິນ"], ["บันทึก QR code ลงเครื่อง", "ບັນທຶກ QR code ລົງເຄື່ອງ"], ["บันทึก QR code แล้ว", "ບັນທຶກ QR code ແລ້ວ"], ["คัดลอกลิงก์แล้ว", "ຄັດລອກລິ້ງແລ້ວ"], ["คัดลอกลิงก์นี้", "ຄັດລອກລິ້ງນີ້"], ["คัดลอกลิงก์", "ຄັດລອກລິ້ງ"], ["บันทึกไม่สำเร็จ", "ບັນທຶກບໍ່ສຳເລັດ"], ["ชื่อร้าน", "ຊື່ຮ້ານ"], ["โลโก้ร้าน", "ໂລໂກ້ຮ້ານ"], ["เลือกจากแกลเลอรี", "ເລືອກຈາກແກລເລີຣີ"], ["ถ่ายรูปสด", "ຖ່າຍຮູບສົດ"], ["ลบรูป", "ລົບຮູບ"], ["คำโปรยใต้ชื่อร้าน", "ຄຳໂປຣຍໃຕ້ຊື່ຮ້ານ"], ["คำโปรยภาษาลาว", "ຄຳໂປຣຍພາສາລາວ"], ["คำโปรยภาษาอังกฤษ", "ຄຳໂປຣຍພາສາອັງກິດ"], ["ช่องทางติดต่อ (Line / อื่นๆ)", "ຊ່ອງທາງຕິດຕໍ່ (Line / ອື່ນໆ)"], ["WhatsApp (+856…)", "WhatsApp (+856…)"], ["แสดงบนหน้าร้าน ใบเสร็จและใบเสนอราคา", "ສະແດງໃນໜ້າຮ້ານ ໃບຮັບເງິນ ແລະ ໃບສະເໜີລາຄາ"], ["เลือกโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "ເລືອກໂລໂກ້ແລ້ວ ກົດບັນທຶກຂໍ້ມູນຮ້ານເພື່ອໃຊ້ງານ"], ["ลบโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "ລົບໂລໂກ້ແລ້ວ ກົດບັນທຶກຂໍ້ມູນຮ້ານເພື່ອໃຊ້ງານ"]]};
+var DICT={"en": [["ซื้อล่าสุด", "Last bought"], ["กำไร/เครื่อง", "Profit/unit"], ["กำไร", "Profit"], ["ขายแล้ว", "Sold"], ["แดชบอร์ดกล้องวงจรปิด", "CCTV Dashboard"], ["สต็อก รับเข้า ขายออก รายเดือน", "Inventory, stock in and sales by month"], ["เมนูหลัก", "Main menu"], ["สรุปรายเดือน", "Monthly summary"], ["สรุป", "Summary"], ["รับเข้า", "Stock in"], ["ขายออก", "Sales"], ["รุ่นสินค้า", "Products"], ["ตั้งค่า", "Settings"], ["กำลังโหลดข้อมูล…", "Loading data…"], ["บัญชีนี้ดูข้อมูลได้อย่างเดียว ต้องมีสิทธิ์ผู้ร่วมแก้ไขจึงจะบันทึกหรือลบรายการได้", "This account can only view data. Editor access is needed to save or delete entries."], ["ภาษา", "Language"], ["เลือกภาษาที่ใช้แสดงหน้าจอ ตั้งค่าเฉพาะเครื่องนี้", "Choose the language shown on screen. This only applies to this device."], ["สกุลเงินและอัตราแลกเปลี่ยน", "Currency and exchange rate"], ["ใช้รวมยอดและกำไรในหน้าสรุปและรายการต่าง ๆ ตั้งค่านี้ใช้ร่วมกันทุกเครื่อง", "Used to add up totals and profit on the summary and lists. This setting is shared by every device."], ["สกุลเงินที่แสดง", "Display currency"], ["สกุลเงินราคาซื้อ", "Buy price currency"], ["สกุลเงินราคาขาย", "Sell price currency"], ["สกุลเงิน", "Currency"], ["อัตราแลกเปลี่ยน", "Exchange rate"], ["กีบ", "Kip"], ["บาท", "Baht"], ["ยังไม่มีข้อมูล เริ่มจาก", "No data yet. Start on the"], ["หน้ารับเข้า", "Stock in page"], ["เพื่อเพิ่มรุ่นกล้องและจำนวน แล้วบันทึกการขายที่หน้าขายออก ตัวเลขรายเดือนจะขึ้นที่นี่", "to add camera models and quantities, then record sales on the Sales page. Monthly numbers will show up here."], [" รายการขาย", " sales entries"], [" รายการรับเข้า", " stock-in entries"], ["ยอดขายรวม", "Total sales"], ["ราคาขายทั้งหมดของเดือน", "All selling prices this month"], ["ซื้อเข้ารวม", "Total purchases"], ["ราคาซื้อทั้งหมดของเดือน", "All buying prices this month"], ["กำไรขั้นต้นจากที่ขาย (ยอดขาย − ต้นทุนเฉลี่ยรุ่นนั้น)", "Gross profit on items sold (sales − average cost of that model)"], ["ยอดขายเทียบต้นทุนซื้อเข้า 6 เดือนล่าสุด", "Sales vs purchase cost, last 6 months"], ["ยังไม่มียอดขายหรือการซื้อเข้าใน 6 เดือนนี้", "No sales or purchases in these 6 months yet"], ["6 เดือนล่าสุด", "Last 6 months"], [" · ขาย ", " · Sales "], [" · ซื้อเข้า ", " · Purchases "], ["ยอดขาย", "Sales"], ["ซื้อเข้า", "Purchases"], ["แต่ละรุ่นใน", "Each model in "], ["รับเข้า (เครื่อง)", "Stock in (units)"], ["ขายออก (เครื่อง)", "Sales (units)"], ["รุ่น", "Model"], ["รวม", "Total"], ["เดือนนี้ยังไม่มีรายการรับเข้าหรือขายออก", "No stock in or sales this month yet"], ["เดือนก่อนหน้า", "Previous month"], ["เดือนถัดไป", "Next month"], ["เลือกเดือนจากปฏิทิน", "Pick a month from the calendar"], ["เดือนนี้", "This month"], ["แตะรูปสินค้าที่มีอยู่เพื่อเพิ่มจำนวน หรือกด “สินค้าใหม่” เพื่อเพิ่มรุ่นพร้อมรูป จะได้ไม่พิมพ์ชื่อซ้ำ", "Tap a product photo to add more units, or tap “New product” to add a new model with a photo, so you never retype names."], ["เลือกสินค้าที่ขาย", "Choose the product sold"], ["เลือกสินค้า", "Choose a product"], ["สินค้าใหม่", "New product"], ["เพิ่มรุ่นพร้อมรูป", "Add a model with a photo"], ["ถ่ายรูป / เลือกรูปสินค้า", "Take / choose a product photo"], ["เปลี่ยนรูปสินค้า (ไม่บังคับ)", "Change product photo (optional)"], ["เพิ่มรูปสินค้า (ไม่บังคับ)", "Add product photo (optional)"], ["เลือกรูปแล้ว แตะเพื่อเปลี่ยน", "Photo chosen, tap to change"], ["ชื่อรุ่นสินค้า", "Product model name"], ["ชื่อรุ่น", "Model name"], ["เช่น ประกัน 2 ปี, หมุนได้, โทออกได้, ซื้อมาจากร้านไหน ฯลฯ", "e.g. 2-year warranty, rotates, two-way calling, where it was bought, etc."], ["เช่น", "e.g."], ["เลือกชนิด", "Choose type"], ["ชนิดและสเปกจะแสดงตรงนี้", "Type and specs show here"], ["ชนิด", "Type"], ["โดม", "Dome"], ["บูลเล็ต", "Bullet"], ["PTZ หมุนได้", "PTZ (rotating)"], ["ไร้สาย Wi-Fi", "Wireless Wi-Fi"], ["เครื่องบันทึก DVR/NVR", "DVR/NVR recorder"], ["อื่น ๆ", "Other"], ["สเปก", "Specs"], ["ไม่บังคับ", "optional"], ["โทออกได้", "two-way calling"], ["ยี่ห้อ", "Brand"], ["รหัสสินค้า", "Product code"], ["บาร์โค้ด", "barcode"], ["รายละเอียดเพิ่มเติม", "More details"], ["ซื้อจาก", "Bought from"], ["วันที่รับเข้า", "Date received"], ["จำนวนที่รับเข้า (เครื่อง)", "Quantity received (units)"], ["ราคาซื้อ/เครื่อง", "Buy price / unit"], ["ราคาขาย/เครื่อง", "Sell price / unit"], ["บันทึกรับเข้า", "Save stock in"], ["ยกเลิก", "Cancel"], ["อัปเดตสินค้า", "Update product"], ["ไม่ใส่จำนวน = อัปเดตราคาขายหรือรูปของรุ่นนี้อย่างเดียว", "No quantity = only update this model’s selling price or photo"], ["รวมต้นทุน", "Total cost"], ["(เดิม ", "(was "], ["(ตอนนี้)", "(now)"], ["ตามที่รับเข้า", "as received"], ["มีรุ่นนี้อยู่แล้ว แตะรูปสินค้าด้านบนเพื่อเพิ่มจำนวนแทน", "This model already exists. Tap its photo above to add quantity instead."], ["มีรุ่นนี้อยู่แล้ว", "This model already exists"], ["แตะเพื่อเพิ่มจำนวนให้รุ่นนี้", "Tap to add stock to this model"], ["เลือกวันที่รับเข้า", "Choose the date received"], ["กรอกชื่อรุ่นกล้อง", "Enter the camera model name"], ["กรอกจำนวนที่รับเข้า หรือใส่ราคาขายใหม่ หรือเลือกรูป เพื่ออัปเดตสินค้า", "Enter a quantity, a new selling price or choose a photo to update the product"], ["จำนวนต้องเป็นเลขเต็มตั้งแต่ 1 เครื่องขึ้นไป", "Quantity must be a whole number, 1 unit or more"], ["กรอกราคาซื้อต่อเครื่อง", "Enter the buying price per unit"], ["ราคาขายต้องไม่ติดลบ", "Selling price cannot be negative"], ["กำลังอัปโหลดรูป…", "Uploading photo…"], ["อัปเดตสินค้าแล้ว", "Product updated"], ["บันทึกรับเข้าแล้ว", "Stock in saved:"], ["อัปโหลดรูปไม่สำเร็จ ลองเลือกรูปใหม่ หรือกดลบรูปแล้วบันทึกโดยไม่ใส่รูป", "Photo upload failed. Try choosing a new photo, or remove it and save without one."], ["เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น", "Cannot open this photo. Try another one."], ["แตะรูปสินค้าที่ขาย ระบบเติมราคาขายให้และลดจำนวนคงเหลือหลังบันทึก", "Tap the photo of the product sold. The price is filled in for you and stock goes down after saving."], ["ยังไม่มีรุ่นในสต็อก", "No models in stock yet."], ["เพิ่มที่หน้ารับเข้า", "Add them on the Stock in page"], ["ก่อนบันทึกการขาย", "before recording a sale."], ["วันที่ขาย", "Date sold"], ["จำนวนที่ขาย (เครื่อง)", "Quantity sold (units)"], ["ลูกค้า", "Customer"], ["บันทึกการขายแล้ว", "Sale saved:"], ["บันทึกการขาย", "Save sale"], ["สต็อกคงเหลือ", "Stock left"], [" เครื่อง ขายเกินไม่ได้", " units. Cannot sell more than this."], [" · คงเหลือหลังขาย ", " · left after sale "], ["เลือกรุ่นกล้อง", "Choose a camera model"], ["เลือกวันที่ขาย", "Choose the date sold"], ["กรอกราคาขายต่อเครื่อง", "Enter the selling price per unit"], ["เลือกวันที่", "Select date"], ["เดือนนี้ยังไม่มีรายการรับเข้า", "No stock in this month yet"], ["เดือนนี้ยังไม่มีรายการขาย", "No sales this month yet"], [" รายการ · รับเข้า ", " entries · received "], [" รายการ · ขายออก ", " entries · sold "], [" เครื่อง · ซื้อรวม ", " units · bought for "], [" เครื่อง · ยอดขายรวม ", " units · total sales "], [" รายการ", " entries"], ["ยืนยันลบ", "Confirm delete"], ["ลบข้อมูลตัวอย่างแล้ว", "Sample data deleted"], ["ลบข้อมูลตัวอย่าง (", "Delete sample data ("], ["ลบรายการแล้ว", "Entry deleted"], ["ลบ", "Delete"], ["ข้อมูลตัวอย่าง", "Sample data"], ["ตัวเลขที่เห็นเป็นตัวอย่าง ลบออกก่อนเริ่มใช้งานจริง", "The numbers shown are samples. Delete them before real use."], ["ตัวอย่าง", "Sample"], ["ค้นหารุ่น", "Search models"], [" รุ่น · คงเหลือรวม ", " models · total stock "], ["ยังไม่มีรุ่นสินค้า", "No products yet."], ["แล้วรุ่นจะขึ้นที่นี่พร้อมรูปและราคา", "and they will appear here with photos and prices."], ["ไม่พบรุ่นที่ตรงกับคำค้น", "No models match your search"], ["ดูรูปและรายละเอียด", "View photo and details"], ["รายละเอียดสินค้า", "Product details"], ["จำนวนไม่ตรง", "Count error"], ["ใกล้หมด", "Low stock"], ["หมด", "Out of stock"], ["มีของ", "In stock"], ["ราคาขาย", "Selling price"], ["ราคา", "Price"], ["คงเหลือ", "Stock"], ["เครื่อง", "units"], ["ปฏิทิน", "Calendar"], ["เลือกเดือนและปี", "Choose month and year"], ["ปีก่อนหน้า", "Previous year"], ["ปีถัดไป", "Next year"], ["วันนี้", "Today"], ["ปิด", "Close"], ["บัญชีนี้บันทึกข้อมูลไม่ได้ ต้องมีสิทธิ์ผู้ร่วมแก้ไข", "This account cannot save data. Editor access is required."], ["บันทึกไม่สำเร็จ ลองอีกครั้ง", "Could not save. Please try again."], ["ยังเชื่อมต่อข้อมูลไม่ได้ ตัวเลขที่เห็นอาจไม่ใช่ล่าสุด", "Cannot reach the data yet. The numbers shown may be out of date."], ["เปิดแดชบอร์ดนี้ในแอป Claude ที่ลงชื่อเข้าใช้แล้วจึงจะดูและบันทึกข้อมูลได้", "Open this dashboard in the Claude app while signed in to view and save data."], ["สิทธิ์เข้าถึงข้อมูลถูกยกเลิก", "Data access has been revoked"], ["อ่านข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "Could not read the data. Try reopening this page."], ["ราคาซื้อเป็นเงินบาท", "Buy price in baht"], ["ราคาซื้อเป็นเงินกีบ", "Buy price in kip"], ["ราคาขายเป็นเงินบาท", "Sell price in baht"], ["ราคาขายเป็นเงินกีบ", "Sell price in kip"], ["เว้นว่าง = คำนวณจากอัตราแลกเปลี่ยน", "Leave blank = calculated from the exchange rate"], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน ต้องล็อกอินด้วยบัญชีที่มีสิทธิ์แก้ไขจึงจะเข้าได้ ตอนนี้บัญชีของคุณยังไม่มีสิทธิ์", "The back office is for the owner and staff. Sign in with an account that has edit access to enter. Your account does not have access yet."], ["เข้าสู่ระบบหลังบ้าน", "Back office login"], ["กำลังตรวจสอบสิทธิ์…", "Checking access…"], ["กลับหน้าบ้าน", "Back to storefront"], ["ตรวจสอบอีกครั้ง", "Check again"], ["หลังบ้าน", "Back office"], ["หน้าบ้าน", "Storefront"], ["กล้องวงจรปิด", "CCTV cameras"], ["รายเดือนของปี ", "Monthly breakdown for "], ["แต่ละรุ่นในปี ", "Each model in "], ["รายเดือน", "Monthly"], ["รายปี", "Yearly"], ["ปีนี้", "This year"], ["เดือน", "Month"], ["ค้างชำระทั้งหมด", "Total unpaid"], ["ค้างชำระ", "Unpaid"], ["ชำระแล้ว", "Paid"], ["รับเงินเดือนนี้ เงินสด / โอนเงิน", "Received this month: cash / transfer"], ["เงินสด", "Cash"], ["โอนเงิน", "Transfer"], ["สถานะการชำระ", "Payment status"], ["ช่องทางชำระ", "Payment method"], ["แก้ไขรายการรับเข้า", "Edit stock-in entry"], ["แก้ไขรายการขาย", "Edit sales entry"], ["บันทึกการแก้ไขแล้ว", "Changes saved"], ["บันทึกการแก้ไข", "Save changes"], ["แก้ไข", "Edit"], ["แก้แล้วสต็อกจะติดลบ (ขายไปแล้วมากกว่าจำนวนนี้)", "Stock would go negative after this change (more has already been sold)"], ["บันทึกการรับเงินแล้ว", "Payment recorded"], ["รับเงินแล้ว", "Mark paid"], ["ใบเสร็จรับเงิน", "Receipt"], ["ใบเสร็จ", "Receipt"], ["ใบเสนอราคา", "Quotation"], ["สร้างใบเสนอราคา", "Create quotation"], ["เลือกสินค้าและใส่ราคาอย่างน้อย 1 รายการ", "Choose a product and enter a price for at least 1 line"], ["+ เพิ่มรายการ", "+ Add line"], ["ชื่อลูกค้า", "Customer name"], ["รายการ", "Item"], ["จำนวน", "Qty"], ["ราคา/เครื่อง", "Price / unit"], ["รวมทั้งสิ้น", "Grand total"], ["เลขที่", "No."], ["วันที่", "Date"], ["ขอบคุณที่ใช้บริการ", "Thank you for your purchase"], ["ราคานี้อาจเปลี่ยนแปลงได้ กรุณาสอบถามก่อนสั่งซื้อ", "Prices are subject to change. Please confirm before ordering."], ["พิมพ์ไม่ได้ในมุมมองนี้ ลองบันทึกเป็นไฟล์แล้วเปิดพิมพ์", "Printing is not available in this view. Save as a file, then open and print it."], ["บันทึกเป็นไฟล์", "Save as file"], ["พิมพ์", "Print"], ["ข้อมูลร้าน", "Shop info"], ["แสดงบนใบเสร็จและใบเสนอราคา", "Shown on receipts and quotations"], ["เบอร์โทร", "Phone"], ["ที่อยู่", "Address"], ["บันทึกข้อมูลร้านแล้ว", "Shop info saved"], ["บันทึกข้อมูลร้าน", "Save shop info"], ["ส่งออกและสำรองข้อมูล", "Export and backup"], ["ไฟล์ CSV เปิดด้วย Excel ได้ ส่วนไฟล์สำรองใช้นำข้อมูลกลับเข้ามาภายหลัง", "CSV files open in Excel. The backup file can be used to restore your data later."], ["ส่งออกรายการขาย (CSV)", "Export sales (CSV)"], ["ส่งออกรายการรับเข้า (CSV)", "Export stock in (CSV)"], ["ส่งออกสต็อกคงเหลือ (CSV)", "Export stock left (CSV)"], ["ส่งออกสรุปรายปี (CSV)", "Export yearly summary (CSV)"], ["ดาวน์โหลดไฟล์สำรองข้อมูล", "Download backup file"], ["นำเข้าไฟล์สำรองข้อมูล", "Import backup file"], ["ยืนยันนำเข้าข้อมูล", "Confirm import"], ["พบไฟล์สำรอง:", "Backup found:"], ["ข้อมูลที่มีอยู่แล้วจะถูกแทนที่ด้วยข้อมูลในไฟล์ (ไม่ลบรายการอื่น)", "Existing entries will be replaced by the file’s data (other entries are not deleted)"], ["ไฟล์นี้ไม่ใช่ไฟล์สำรองของ TK STORE", "This is not a TK STORE backup file"], ["กำลังนำเข้า ", "Importing "], ["นำเข้าข้อมูลแล้ว ", "Imported "], ["นำเข้าข้อมูลแล้ว", "Data imported"], ["นำเข้าไม่สำเร็จ (", "Import failed ("], ["ลองอีกครั้ง", "Try again"], ["บันทึกไฟล์แล้ว", "File saved"], ["บันทึกไฟล์ไม่สำเร็จ", "Could not save the file"], ["บันทึกไฟล์ไม่ได้ในมุมมองนี้", "Saving files is not available in this view"], ["ราคาซื้อสกุลอื่น", "Buy price (other currency)"], ["ราคาขายสกุลอื่น", "Sell price (other currency)"], ["ราคาซื้อ", "Buy price"], ["ช่องทาง", "Method"], ["รหัส", "Code"], ["หมายเหตุ", "Note"], ["ปี ", "Year "], ["ล็อกอิน", "Log in"], ["ออกจากระบบ", "Log out"], ["รหัสผ่านปัจจุบัน", "Current password"], ["ยืนยันรหัสผ่านใหม่", "Confirm new password"], ["รหัสผ่านใหม่", "New password"], ["ตั้งรหัสผ่านใหม่", "Set a new password"], ["ยืนยันรหัสผ่าน", "Confirm password"], ["รหัสผ่านไม่ถูกต้อง", "Incorrect password"], ["รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร", "Password must be at least 6 characters"], ["รหัสผ่านสองช่องไม่ตรงกัน", "The two passwords do not match"], ["ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่", "Too many attempts. Wait a moment and try again."], ["ตั้งรหัสผ่านและเข้าสู่ระบบ", "Set password and log in"], ["ตั้งรหัสผ่านครั้งแรก รหัสนี้ใช้ล็อกอินเข้าหลังบ้านทุกครั้ง", "Set your first password. You will use it to log in to the back office each time."], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน กรอกรหัสผ่านเพื่อเข้าสู่ระบบ", "The back office is for the owner and staff. Enter your password to log in."], ["บัญชีนี้ไม่มีสิทธิ์เข้าหลังบ้าน ต้องเปิดด้วยบัญชีเจ้าของร้านหรือพนักงานที่ได้รับสิทธิ์แก้ไข", "This account cannot enter the back office. Open it with the owner’s account or a staff account with edit access."], ["รหัสผ่านที่ใช้ล็อกอินเข้าหลังบ้าน", "The password used to log in to the back office"], ["เปลี่ยนรหัสผ่านแล้ว", "Password changed"], ["เปลี่ยนรหัสผ่าน", "Change password"], ["รหัสผ่าน", "Password"], ["ตกลง", "OK"], ["ทั้งเดือน", "Whole month"], ["วันที่ ", "Date "], ["วันนี้ไม่มีรายการรับเข้าหรือขายออก", "No stock in or sales on this day"], ["วันนี้ไม่มีรายการรับเข้า", "No stock in on this day"], ["วันนี้ไม่มีรายการขาย", "No sales on this day"], ["เลือกวันที่จากปฏิทิน", "Pick a date from the calendar"], ["เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น", "Browse photos, prices and stock for every model"], ["โทรสอบถาม", "Call us"], ["ทั้งหมด", "All"], ["ดูรายละเอียด", "View details"], ["รายละเอียด", "Details"], ["ต่อแถว", "Per row"], ["ตั้งรหัสผ่านหลังบ้าน (อย่างน้อย 10 ตัวอักษร)", "Set back-office password (at least 10 characters)"], ["เชื่อมต่อและเริ่มใช้งาน", "Connect and start"], ["ตั้งค่าครั้งแรก: เชื่อมกับ GitHub และตั้งรหัสผ่านหลังบ้าน", "First-time setup: connect to GitHub and set the back-office password"], ["โหลดไฟล์ตั้งค่าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "Could not load the settings file. Please reopen this page."], ["ใส่รหัสผ่านเพื่อเข้าหลังบ้าน", "Enter the password to open the back office"], ["กำลังตรวจสอบ…", "Checking…"], ["ชื่อบัญชี GitHub (owner)", "GitHub account name (owner)"], ["ชื่อ repository", "Repository name"], ["โทเคน GitHub ไม่ถูกต้องหรือหมดอายุ", "GitHub token is invalid or expired"], ["โทเคน GitHub", "GitHub token"], ["โทเคนนี้เขียนข้อมูลใน repository ไม่ได้ ต้องให้สิทธิ์ Contents: Read and write", "This token cannot write to the repository. It needs Contents: Read and write."], ["GitHub ปฏิเสธ (สิทธิ์ไม่พอหรือเรียกบ่อยเกินไป) ลองใหม่ภายหลัง", "GitHub refused (not enough permission or too many requests). Try again later."], ["ไม่พบ repository หรือโทเคนไม่มีสิทธิ์ใน repository นี้", "Repository not found, or the token has no access to it"], ["ข้อมูลบน GitHub เปลี่ยนพร้อมกัน ลองอีกครั้ง", "Data on GitHub changed at the same time. Please try again."], ["เชื่อมต่อ GitHub ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่", "Could not reach GitHub. Check the internet and try again."], ["ชื่อบัญชีหรือชื่อ repository ไม่ถูกต้อง", "Invalid account or repository name"], ["ใส่โทเคน GitHub", "Enter the GitHub token"], ["รหัสผ่านต้องยาวอย่างน้อย 10 ตัวอักษร", "Password must be at least 10 characters"], ["repository นี้ตั้งค่าไว้แล้ว ใช้รหัสผ่านเดิมล็อกอินได้เลย", "This repository is already set up. Log in with the existing password."], ["มีข้อมูลเดิมอยู่แล้ว ต้องใช้รหัสผ่านเดิมของข้อมูลนั้น", "Existing data found. Use the password of that data."], ["ถอดรหัสข้อมูลไม่ได้ รหัสผ่านอาจไม่ตรงกับข้อมูลที่เก็บไว้", "Could not decrypt the data. The password may not match the stored data."], ["เปลี่ยนรหัสผ่านไม่สำเร็จ รหัสเดิมยังใช้ได้ ลองอีกครั้ง", "Could not change the password. The old one still works. Try again."], ["กำลังบันทึกขึ้น GitHub…", "Saving to GitHub…"], ["บันทึกขึ้น GitHub แล้ว", "Saved to GitHub"], ["บันทึกขึ้น GitHub ไม่สำเร็จ แตะเพื่อลองใหม่", "Could not save to GitHub. Tap to retry."], ["โหลดข้อมูลสินค้าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "Could not load the products. Please reopen this page."], ["เลือกจากแกลลอรี่", "Choose from gallery"], ["ถ่ายรูป", "Take photo"], ["ติดต่อ หรือ ทักแชท :", "Contact or chat:"], ["QR code หน้าร้าน", "Storefront QR code"], ["ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน", "Customers can scan this to view the storefront. No login needed."], ["บันทึก QR code ลงเครื่อง", "Save QR code to device"], ["บันทึก QR code แล้ว", "QR code saved"], ["คัดลอกลิงก์แล้ว", "Link copied"], ["คัดลอกลิงก์นี้", "Copy this link"], ["คัดลอกลิงก์", "Copy link"], ["บันทึกไม่สำเร็จ", "Could not save"], ["ชื่อร้าน", "Shop name"], ["โลโก้ร้าน", "Shop logo"], ["เลือกจากแกลเลอรี", "Choose from gallery"], ["ถ่ายรูปสด", "Take a photo"], ["ลบรูป", "Remove photo"], ["คำโปรยใต้ชื่อร้าน", "Tagline under shop name"], ["คำโปรยภาษาลาว", "Lao tagline"], ["คำโปรยภาษาอังกฤษ", "English tagline"], ["ช่องทางติดต่อ (Line / อื่นๆ)", "Contact (Line / other)"], ["WhatsApp (+856…)", "WhatsApp (+856…)"], ["แสดงบนหน้าร้าน ใบเสร็จและใบเสนอราคา", "Shown on the storefront, receipts and quotations"], ["เลือกโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "Logo selected. Press Save shop info to apply."], ["ลบโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "Logo removed. Press Save shop info to apply."], ["สินค้าทั้งหมด", "All products"], ["ราคาชัดเจน", "Clear pricing"], ["แสดงราคาทุกรุ่น ทั้งกีบและบาท", "Prices shown for every model, in kip and baht"], ["เช็กสต็อกจริง", "Real stock check"], ["จำนวนคงเหลืออัปเดตตามที่ขายจริง", "Remaining stock updates with real sales"], ["ทักได้ทันที", "Contact anytime"], ["โทรหรือแชต WhatsApp ได้เลย", "Call or chat on WhatsApp"], ["เรียงตาม", "Sort by"], ["ราคา: ต่ำไปสูง", "Price: low to high"], ["ราคา: สูงไปต่ำ", "Price: high to low"], ["มีของก่อน", "In stock first"], ["ดูสินค้า ↓", "Browse products ↓"], ["ล้างคำค้น", "Clear search"], ["สินค้าแนะนำ", "Featured products"], ["ดูทั้งหมด ›", "View all ›"], ["รีวิวการติดตั้งล่าสุด", "Latest installation reviews"], ["รีวิวการติดตั้งของเรา", "Our installation reviews"], ["ผลงานติดตั้งกล้องวงจรปิดจากหน้างานจริง", "CCTV installations from real job sites"], ["รีวิวการติดตั้ง", "Installation reviews"], ["เพิ่มรีวิวพร้อมรูป แล้วจะแสดงที่หน้าร้านทันที", "Add a review with photos. It shows on the storefront right away."], ["หัวข้อรีวิว", "Review title"], ["สถานที่ติดตั้ง (ไม่บังคับ)", "Install location (optional)"], ["วันที่ติดตั้ง", "Install date"], ["รายละเอียดรีวิว", "Review details"], ["รูปภาพ (สูงสุด 6 รูป)", "Photos (up to 6)"], ["บันทึกรีวิว", "Save review"], ["ยกเลิกการแก้ไข", "Cancel editing"], ["รีวิวทั้งหมด", "All reviews"], ["เช่น ติดตั้งกล้อง 4 ตัว ที่ร้านอาหาร", "e.g. 4 cameras at a restaurant"], ["เช่น ร้านอาหาร ในเมืองเวียงจันทน์", "e.g. Restaurant, Vientiane"], ["เล่าการติดตั้ง อุปกรณ์ที่ใช้ และความพึงพอใจของลูกค้า", "Describe the job, the equipment and the customer feedback"], ["เมนูหน้าร้าน", "Storefront menu"], ["โปสเตอร์ QR code หน้าร้าน", "Storefront QR poster"], ["ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน มีโลโก้และชื่อร้าน ข้อความในรูปเปลี่ยนตามภาษาที่เลือก", "Customers scan this to view the storefront, no login needed. It has your logo and shop name, and the text in the image follows the selected language."], ["บันทึกโปสเตอร์ลงเครื่อง", "Save poster to device"], ["บันทึกเฉพาะ QR", "Save QR only"]], "lo": [["ซื้อล่าสุด", "ຊື້ຫຼ້າສຸດ"], ["กำไร/เครื่อง", "ກຳໄລ/ເຄື່ອງ"], ["กำไร", "ກຳໄລ"], ["ขายแล้ว", "ຂາຍແລ້ວ"], ["แดชบอร์ดกล้องวงจรปิด", "ແດຊບອດກ້ອງວົງຈອນປິດ"], ["สต็อก รับเข้า ขายออก รายเดือน", "ສະຕັອກ ຮັບເຂົ້າ ຂາຍອອກ ລາຍເດືອນ"], ["เมนูหลัก", "ເມນູຫຼັກ"], ["สรุปรายเดือน", "ສະຫຼຸບລາຍເດືອນ"], ["สรุป", "ສະຫຼຸບ"], ["รับเข้า", "ຮັບເຂົ້າ"], ["ขายออก", "ຂາຍອອກ"], ["รุ่นสินค้า", "ລຸ້ນສິນຄ້າ"], ["ตั้งค่า", "ຕັ້ງຄ່າ"], ["กำลังโหลดข้อมูล…", "ກຳລັງໂຫຼດຂໍ້ມູນ…"], ["บัญชีนี้ดูข้อมูลได้อย่างเดียว ต้องมีสิทธิ์ผู้ร่วมแก้ไขจึงจะบันทึกหรือลบรายการได้", "ບັນຊີນີ້ເບິ່ງຂໍ້ມູນໄດ້ຢ່າງດຽວ ຕ້ອງມີສິດຜູ້ຮ່ວມແກ້ໄຂຈຶ່ງຈະບັນທຶກ ຫຼື ລຶບລາຍການໄດ້"], ["ภาษา", "ພາສາ"], ["เลือกภาษาที่ใช้แสดงหน้าจอ ตั้งค่าเฉพาะเครื่องนี้", "ເລືອກພາສາທີ່ໃຊ້ສະແດງໜ້າຈໍ ຕັ້ງຄ່າສະເພາະເຄື່ອງນີ້"], ["สกุลเงินและอัตราแลกเปลี่ยน", "ສະກຸນເງິນ ແລະ ອັດຕາແລກປ່ຽນ"], ["ใช้รวมยอดและกำไรในหน้าสรุปและรายการต่าง ๆ ตั้งค่านี้ใช้ร่วมกันทุกเครื่อง", "ໃຊ້ລວມຍອດ ແລະ ກຳໄລ ໃນໜ້າສະຫຼຸບ ແລະ ລາຍການຕ່າງໆ ການຕັ້ງຄ່ານີ້ໃຊ້ຮ່ວມກັນທຸກເຄື່ອງ"], ["สกุลเงินที่แสดง", "ສະກຸນເງິນທີ່ສະແດງ"], ["สกุลเงินราคาซื้อ", "ສະກຸນເງິນລາຄາຊື້"], ["สกุลเงินราคาขาย", "ສະກຸນເງິນລາຄາຂາຍ"], ["สกุลเงิน", "ສະກຸນເງິນ"], ["อัตราแลกเปลี่ยน", "ອັດຕາແລກປ່ຽນ"], ["กีบ", "ກີບ"], ["บาท", "ບາດ"], ["ยังไม่มีข้อมูล เริ่มจาก", "ຍັງບໍ່ມີຂໍ້ມູນ ເລີ່ມຈາກ"], ["หน้ารับเข้า", "ໜ້າຮັບເຂົ້າ"], ["เพื่อเพิ่มรุ่นกล้องและจำนวน แล้วบันทึกการขายที่หน้าขายออก ตัวเลขรายเดือนจะขึ้นที่นี่", "ເພື່ອເພີ່ມລຸ້ນກ້ອງ ແລະ ຈຳນວນ ແລ້ວບັນທຶກການຂາຍທີ່ໜ້າຂາຍອອກ ຕົວເລກລາຍເດືອນຈະຂຶ້ນຢູ່ນີ້"], [" รายการขาย", " ລາຍການຂາຍ"], [" รายการรับเข้า", " ລາຍການຮັບເຂົ້າ"], ["ยอดขายรวม", "ຍອດຂາຍລວມ"], ["ราคาขายทั้งหมดของเดือน", "ລາຄາຂາຍທັງໝົດຂອງເດືອນ"], ["ซื้อเข้ารวม", "ຊື້ເຂົ້າລວມ"], ["ราคาซื้อทั้งหมดของเดือน", "ລາຄາຊື້ທັງໝົດຂອງເດືອນ"], ["กำไรขั้นต้นจากที่ขาย (ยอดขาย − ต้นทุนเฉลี่ยรุ่นนั้น)", "ກຳໄລຂັ້ນຕົ້ນຈາກທີ່ຂາຍ (ຍອດຂາຍ − ຕົ້ນທຶນສະເລ່ຍຂອງລຸ້ນນັ້ນ)"], ["ยอดขายเทียบต้นทุนซื้อเข้า 6 เดือนล่าสุด", "ຍອດຂາຍທຽບຕົ້ນທຶນຊື້ເຂົ້າ 6 ເດືອນຫຼ້າສຸດ"], ["ยังไม่มียอดขายหรือการซื้อเข้าใน 6 เดือนนี้", "ຍັງບໍ່ມີຍອດຂາຍ ຫຼື ການຊື້ເຂົ້າໃນ 6 ເດືອນນີ້"], ["6 เดือนล่าสุด", "6 ເດືອນຫຼ້າສຸດ"], [" · ขาย ", " · ຂາຍ "], [" · ซื้อเข้า ", " · ຊື້ເຂົ້າ "], ["ยอดขาย", "ຍອດຂາຍ"], ["ซื้อเข้า", "ຊື້ເຂົ້າ"], ["แต่ละรุ่นใน", "ແຕ່ລະລຸ້ນໃນ "], ["รับเข้า (เครื่อง)", "ຮັບເຂົ້າ (ເຄື່ອງ)"], ["ขายออก (เครื่อง)", "ຂາຍອອກ (ເຄື່ອງ)"], ["รุ่น", "ລຸ້ນ"], ["รวม", "ລວມ"], ["เดือนนี้ยังไม่มีรายการรับเข้าหรือขายออก", "ເດືອນນີ້ຍັງບໍ່ມີລາຍການຮັບເຂົ້າ ຫຼື ຂາຍອອກ"], ["เดือนก่อนหน้า", "ເດືອນກ່ອນ"], ["เดือนถัดไป", "ເດືອນຖັດໄປ"], ["เลือกเดือนจากปฏิทิน", "ເລືອກເດືອນຈາກປະຕິທິນ"], ["เดือนนี้", "ເດືອນນີ້"], ["แตะรูปสินค้าที่มีอยู่เพื่อเพิ่มจำนวน หรือกด “สินค้าใหม่” เพื่อเพิ่มรุ่นพร้อมรูป จะได้ไม่พิมพ์ชื่อซ้ำ", "ແຕະຮູບສິນຄ້າທີ່ມີຢູ່ເພື່ອເພີ່ມຈຳນວນ ຫຼື ກົດ “ສິນຄ້າໃໝ່” ເພື່ອເພີ່ມລຸ້ນພ້ອມຮູບ ຈະໄດ້ບໍ່ຕ້ອງພິມຊື່ຊ້ຳ"], ["เลือกสินค้าที่ขาย", "ເລືອກສິນຄ້າທີ່ຂາຍ"], ["เลือกสินค้า", "ເລືອກສິນຄ້າ"], ["สินค้าใหม่", "ສິນຄ້າໃໝ່"], ["เพิ่มรุ่นพร้อมรูป", "ເພີ່ມລຸ້ນພ້ອມຮູບ"], ["ถ่ายรูป / เลือกรูปสินค้า", "ຖ່າຍຮູບ / ເລືອກຮູບສິນຄ້າ"], ["เปลี่ยนรูปสินค้า (ไม่บังคับ)", "ປ່ຽນຮູບສິນຄ້າ (ບໍ່ບັງຄັບ)"], ["เพิ่มรูปสินค้า (ไม่บังคับ)", "ເພີ່ມຮູບສິນຄ້າ (ບໍ່ບັງຄັບ)"], ["เลือกรูปแล้ว แตะเพื่อเปลี่ยน", "ເລືອກຮູບແລ້ວ ແຕະເພື່ອປ່ຽນ"], ["ชื่อรุ่นสินค้า", "ຊື່ລຸ້ນສິນຄ້າ"], ["ชื่อรุ่น", "ຊື່ລຸ້ນ"], ["เช่น ประกัน 2 ปี, หมุนได้, โทออกได้, ซื้อมาจากร้านไหน ฯลฯ", "ເຊັ່ນ ປະກັນ 2 ປີ, ໝູນໄດ້, ໂທອອກໄດ້, ຊື້ມາຈາກຮ້ານໃດ ແລະ ອື່ນໆ"], ["เช่น", "ເຊັ່ນ"], ["เลือกชนิด", "ເລືອກປະເພດ"], ["ชนิดและสเปกจะแสดงตรงนี้", "ປະເພດ ແລະ ສະເປັກຈະສະແດງຢູ່ນີ້"], ["ชนิด", "ປະເພດ"], ["โดม", "ໂດມ"], ["บูลเล็ต", "ບູເລັດ"], ["PTZ หมุนได้", "PTZ ໝູນໄດ້"], ["ไร้สาย Wi-Fi", "ໄຮ້ສາຍ Wi-Fi"], ["เครื่องบันทึก DVR/NVR", "ເຄື່ອງບັນທຶກ DVR/NVR"], ["อื่น ๆ", "ອື່ນໆ"], ["สเปก", "ສະເປັກ"], ["ไม่บังคับ", "ບໍ່ບັງຄັບ"], ["โทออกได้", "ໂທອອກໄດ້"], ["ยี่ห้อ", "ຍີ່ຫໍ້"], ["รหัสสินค้า", "ລະຫັດສິນຄ້າ"], ["บาร์โค้ด", "ບາໂຄດ"], ["รายละเอียดเพิ่มเติม", "ລາຍລະອຽດເພີ່ມເຕີມ"], ["ซื้อจาก", "ຊື້ຈາກ"], ["วันที่รับเข้า", "ວັນທີຮັບເຂົ້າ"], ["จำนวนที่รับเข้า (เครื่อง)", "ຈຳນວນທີ່ຮັບເຂົ້າ (ເຄື່ອງ)"], ["ราคาซื้อ/เครื่อง", "ລາຄາຊື້/ເຄື່ອງ"], ["ราคาขาย/เครื่อง", "ລາຄາຂາຍ/ເຄື່ອງ"], ["บันทึกรับเข้า", "ບັນທຶກຮັບເຂົ້າ"], ["ยกเลิก", "ຍົກເລີກ"], ["อัปเดตสินค้า", "ອັບເດດສິນຄ້າ"], ["ไม่ใส่จำนวน = อัปเดตราคาขายหรือรูปของรุ่นนี้อย่างเดียว", "ບໍ່ໃສ່ຈຳນວນ = ອັບເດດລາຄາຂາຍ ຫຼື ຮູບຂອງລຸ້ນນີ້ຢ່າງດຽວ"], ["รวมต้นทุน", "ຕົ້ນທຶນລວມ"], ["(เดิม ", "(ເດີມ "], ["(ตอนนี้)", "(ຕອນນີ້)"], ["ตามที่รับเข้า", "ຕາມທີ່ຮັບເຂົ້າ"], ["มีรุ่นนี้อยู่แล้ว แตะรูปสินค้าด้านบนเพื่อเพิ่มจำนวนแทน", "ມີລຸ້ນນີ້ຢູ່ແລ້ວ ແຕະຮູບສິນຄ້າດ້ານເທິງເພື່ອເພີ່ມຈຳນວນແທນ"], ["มีรุ่นนี้อยู่แล้ว", "ມີລຸ້ນນີ້ຢູ່ແລ້ວ"], ["แตะเพื่อเพิ่มจำนวนให้รุ่นนี้", "ແຕະເພື່ອເພີ່ມຈຳນວນໃຫ້ລຸ້ນນີ້"], ["เลือกวันที่รับเข้า", "ເລືອກວັນທີຮັບເຂົ້າ"], ["กรอกชื่อรุ่นกล้อง", "ໃສ່ຊື່ລຸ້ນກ້ອງ"], ["กรอกจำนวนที่รับเข้า หรือใส่ราคาขายใหม่ หรือเลือกรูป เพื่ออัปเดตสินค้า", "ໃສ່ຈຳນວນທີ່ຮັບເຂົ້າ ຫຼື ໃສ່ລາຄາຂາຍໃໝ່ ຫຼື ເລືອກຮູບ ເພື່ອອັບເດດສິນຄ້າ"], ["จำนวนต้องเป็นเลขเต็มตั้งแต่ 1 เครื่องขึ้นไป", "ຈຳນວນຕ້ອງເປັນເລກເຕັມ ຕັ້ງແຕ່ 1 ເຄື່ອງຂຶ້ນໄປ"], ["กรอกราคาซื้อต่อเครื่อง", "ໃສ່ລາຄາຊື້ຕໍ່ເຄື່ອງ"], ["ราคาขายต้องไม่ติดลบ", "ລາຄາຂາຍຕ້ອງບໍ່ຕິດລົບ"], ["กำลังอัปโหลดรูป…", "ກຳລັງອັບໂຫຼດຮູບ…"], ["อัปเดตสินค้าแล้ว", "ອັບເດດສິນຄ້າແລ້ວ"], ["บันทึกรับเข้าแล้ว", "ບັນທຶກຮັບເຂົ້າແລ້ວ:"], ["อัปโหลดรูปไม่สำเร็จ ลองเลือกรูปใหม่ หรือกดลบรูปแล้วบันทึกโดยไม่ใส่รูป", "ອັບໂຫຼດຮູບບໍ່ສຳເລັດ ລອງເລືອກຮູບໃໝ່ ຫຼື ລຶບຮູບແລ້ວບັນທຶກໂດຍບໍ່ໃສ່ຮູບ"], ["เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น", "ເປີດຮູບນີ້ບໍ່ໄດ້ ລອງເລືອກຮູບອື່ນ"], ["แตะรูปสินค้าที่ขาย ระบบเติมราคาขายให้และลดจำนวนคงเหลือหลังบันทึก", "ແຕະຮູບສິນຄ້າທີ່ຂາຍ ລະບົບຈະຕື່ມລາຄາຂາຍໃຫ້ ແລະ ຫຼຸດຈຳນວນຄົງເຫຼືອຫຼັງບັນທຶກ"], ["ยังไม่มีรุ่นในสต็อก", "ຍັງບໍ່ມີລຸ້ນໃນສະຕັອກ."], ["เพิ่มที่หน้ารับเข้า", "ເພີ່ມທີ່ໜ້າຮັບເຂົ້າ"], ["ก่อนบันทึกการขาย", "ກ່ອນບັນທຶກການຂາຍ."], ["วันที่ขาย", "ວັນທີຂາຍ"], ["จำนวนที่ขาย (เครื่อง)", "ຈຳນວນທີ່ຂາຍ (ເຄື່ອງ)"], ["ลูกค้า", "ລູກຄ້າ"], ["บันทึกการขายแล้ว", "ບັນທຶກການຂາຍແລ້ວ:"], ["บันทึกการขาย", "ບັນທຶກການຂາຍ"], ["สต็อกคงเหลือ", "ສະຕັອກຄົງເຫຼືອ"], [" เครื่อง ขายเกินไม่ได้", " ເຄື່ອງ. ຂາຍເກີນບໍ່ໄດ້."], [" · คงเหลือหลังขาย ", " · ຄົງເຫຼືອຫຼັງຂາຍ "], ["เลือกรุ่นกล้อง", "ເລືອກລຸ້ນກ້ອງ"], ["เลือกวันที่ขาย", "ເລືອກວັນທີຂາຍ"], ["กรอกราคาขายต่อเครื่อง", "ໃສ່ລາຄາຂາຍຕໍ່ເຄື່ອງ"], ["เลือกวันที่", "ເລືອກວັນທີ"], ["เดือนนี้ยังไม่มีรายการรับเข้า", "ເດືອນນີ້ຍັງບໍ່ມີລາຍການຮັບເຂົ້າ"], ["เดือนนี้ยังไม่มีรายการขาย", "ເດືອນນີ້ຍັງບໍ່ມີລາຍການຂາຍ"], [" รายการ · รับเข้า ", " ລາຍການ · ຮັບເຂົ້າ "], [" รายการ · ขายออก ", " ລາຍການ · ຂາຍອອກ "], [" เครื่อง · ซื้อรวม ", " ເຄື່ອງ · ຊື້ລວມ "], [" เครื่อง · ยอดขายรวม ", " ເຄື່ອງ · ຍອດຂາຍລວມ "], [" รายการ", " ລາຍການ"], ["ยืนยันลบ", "ຢືນຢັນລຶບ"], ["ลบข้อมูลตัวอย่างแล้ว", "ລຶບຂໍ້ມູນຕົວຢ່າງແລ້ວ"], ["ลบข้อมูลตัวอย่าง (", "ລຶບຂໍ້ມູນຕົວຢ່າງ ("], ["ลบรายการแล้ว", "ລຶບລາຍການແລ້ວ"], ["ลบ", "ລຶບ"], ["ข้อมูลตัวอย่าง", "ຂໍ້ມູນຕົວຢ່າງ"], ["ตัวเลขที่เห็นเป็นตัวอย่าง ลบออกก่อนเริ่มใช้งานจริง", "ຕົວເລກທີ່ເຫັນເປັນຕົວຢ່າງ ລຶບອອກກ່ອນເລີ່ມໃຊ້ງານຈິງ"], ["ตัวอย่าง", "ຕົວຢ່າງ"], ["ค้นหารุ่น", "ຄົ້ນຫາລຸ້ນ"], [" รุ่น · คงเหลือรวม ", " ລຸ້ນ · ຄົງເຫຼືອລວມ "], ["ยังไม่มีรุ่นสินค้า", "ຍັງບໍ່ມີລຸ້ນສິນຄ້າ."], ["แล้วรุ่นจะขึ้นที่นี่พร้อมรูปและราคา", "ແລ້ວລຸ້ນຈະຂຶ້ນຢູ່ນີ້ພ້ອມຮູບ ແລະ ລາຄາ."], ["ไม่พบรุ่นที่ตรงกับคำค้น", "ບໍ່ພົບລຸ້ນທີ່ກົງກັບຄຳຄົ້ນຫາ"], ["ดูรูปและรายละเอียด", "ເບິ່ງຮູບ ແລະ ລາຍລະອຽດ"], ["รายละเอียดสินค้า", "ລາຍລະອຽດສິນຄ້າ"], ["จำนวนไม่ตรง", "ຈຳນວນບໍ່ຕົງ"], ["ใกล้หมด", "ໃກ້ໝົດ"], ["หมด", "ໝົດ"], ["มีของ", "ມີຂອງ"], ["ราคาขาย", "ລາຄາຂາຍ"], ["ราคา", "ລາຄາ"], ["คงเหลือ", "ຄົງເຫຼືອ"], ["เครื่อง", "ເຄື່ອງ"], ["ปฏิทิน", "ປະຕິທິນ"], ["เลือกเดือนและปี", "ເລືອກເດືອນ ແລະ ປີ"], ["ปีก่อนหน้า", "ປີກ່ອນ"], ["ปีถัดไป", "ປີຖັດໄປ"], ["วันนี้", "ມື້ນີ້"], ["ปิด", "ປິດ"], ["บัญชีนี้บันทึกข้อมูลไม่ได้ ต้องมีสิทธิ์ผู้ร่วมแก้ไข", "ບັນຊີນີ້ບັນທຶກຂໍ້ມູນບໍ່ໄດ້ ຕ້ອງມີສິດຜູ້ຮ່ວມແກ້ໄຂ"], ["บันทึกไม่สำเร็จ ลองอีกครั้ง", "ບັນທຶກບໍ່ສຳເລັດ ລອງອີກຄັ້ງ"], ["ยังเชื่อมต่อข้อมูลไม่ได้ ตัวเลขที่เห็นอาจไม่ใช่ล่าสุด", "ຍັງເຊື່ອມຕໍ່ຂໍ້ມູນບໍ່ໄດ້ ຕົວເລກທີ່ເຫັນອາດບໍ່ແມ່ນຫຼ້າສຸດ"], ["เปิดแดชบอร์ดนี้ในแอป Claude ที่ลงชื่อเข้าใช้แล้วจึงจะดูและบันทึกข้อมูลได้", "ເປີດແດຊບອດນີ້ໃນແອັບ Claude ທີ່ລົງຊື່ເຂົ້າໃຊ້ແລ້ວ ຈຶ່ງຈະເບິ່ງ ແລະ ບັນທຶກຂໍ້ມູນໄດ້"], ["สิทธิ์เข้าถึงข้อมูลถูกยกเลิก", "ສິດເຂົ້າເຖິງຂໍ້ມູນຖືກຍົກເລີກ"], ["อ่านข้อมูลไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "ອ່ານຂໍ້ມູນບໍ່ສຳເລັດ ລອງເປີດໜ້ານີ້ໃໝ່"], ["ราคาซื้อเป็นเงินบาท", "ລາຄາຊື້ເປັນເງິນບາດ"], ["ราคาซื้อเป็นเงินกีบ", "ລາຄາຊື້ເປັນເງິນກີບ"], ["ราคาขายเป็นเงินบาท", "ລາຄາຂາຍເປັນເງິນບາດ"], ["ราคาขายเป็นเงินกีบ", "ລາຄາຂາຍເປັນເງິນກີບ"], ["เว้นว่าง = คำนวณจากอัตราแลกเปลี่ยน", "ປ່ອຍວ່າງ = ຄິດໄລ່ຈາກອັດຕາແລກປ່ຽນ"], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน ต้องล็อกอินด้วยบัญชีที่มีสิทธิ์แก้ไขจึงจะเข้าได้ ตอนนี้บัญชีของคุณยังไม่มีสิทธิ์", "ຫຼັງບ້ານສຳລັບເຈົ້າຂອງຮ້ານ ແລະ ພະນັກງານ ຕ້ອງລັອກອິນດ້ວຍບັນຊີທີ່ມີສິດແກ້ໄຂຈຶ່ງຈະເຂົ້າໄດ້ ຕອນນີ້ບັນຊີຂອງທ່ານຍັງບໍ່ມີສິດ"], ["เข้าสู่ระบบหลังบ้าน", "ເຂົ້າສູ່ລະບົບຫຼັງບ້ານ"], ["กำลังตรวจสอบสิทธิ์…", "ກຳລັງກວດສອບສິດ…"], ["กลับหน้าบ้าน", "ກັບໜ້າບ້ານ"], ["ตรวจสอบอีกครั้ง", "ກວດສອບອີກຄັ້ງ"], ["หลังบ้าน", "ຫຼັງບ້ານ"], ["หน้าบ้าน", "ໜ້າບ້ານ"], ["กล้องวงจรปิด", "ກ້ອງວົງຈອນປິດ"], ["รายเดือนของปี ", "ລາຍເດືອນຂອງປີ "], ["แต่ละรุ่นในปี ", "ແຕ່ລະລຸ້ນໃນປີ "], ["รายเดือน", "ລາຍເດືອນ"], ["รายปี", "ລາຍປີ"], ["ปีนี้", "ປີນີ້"], ["เดือน", "ເດືອນ"], ["ค้างชำระทั้งหมด", "ຄ້າງຊຳລະທັງໝົດ"], ["ค้างชำระ", "ຄ້າງຊຳລະ"], ["ชำระแล้ว", "ຊຳລະແລ້ວ"], ["รับเงินเดือนนี้ เงินสด / โอนเงิน", "ຮັບເງິນເດືອນນີ້ ເງິນສົດ / ໂອນເງິນ"], ["เงินสด", "ເງິນສົດ"], ["โอนเงิน", "ໂອນເງິນ"], ["สถานะการชำระ", "ສະຖານະການຊຳລະ"], ["ช่องทางชำระ", "ຊ່ອງທາງຊຳລະ"], ["แก้ไขรายการรับเข้า", "ແກ້ໄຂລາຍການຮັບເຂົ້າ"], ["แก้ไขรายการขาย", "ແກ້ໄຂລາຍການຂາຍ"], ["บันทึกการแก้ไขแล้ว", "ບັນທຶກການແກ້ໄຂແລ້ວ"], ["บันทึกการแก้ไข", "ບັນທຶກການແກ້ໄຂ"], ["แก้ไข", "ແກ້ໄຂ"], ["แก้แล้วสต็อกจะติดลบ (ขายไปแล้วมากกว่าจำนวนนี้)", "ແກ້ແລ້ວສະຕັອກຈະຕິດລົບ (ຂາຍໄປແລ້ວຫຼາຍກວ່າຈຳນວນນີ້)"], ["บันทึกการรับเงินแล้ว", "ບັນທຶກການຮັບເງິນແລ້ວ"], ["รับเงินแล้ว", "ຮັບເງິນແລ້ວ"], ["ใบเสร็จรับเงิน", "ໃບຮັບເງິນ"], ["ใบเสร็จ", "ໃບຮັບເງິນ"], ["ใบเสนอราคา", "ໃບສະເໜີລາຄາ"], ["สร้างใบเสนอราคา", "ສ້າງໃບສະເໜີລາຄາ"], ["เลือกสินค้าและใส่ราคาอย่างน้อย 1 รายการ", "ເລືອກສິນຄ້າ ແລະ ໃສ່ລາຄາຢ່າງໜ້ອຍ 1 ລາຍການ"], ["+ เพิ่มรายการ", "+ ເພີ່ມລາຍການ"], ["ชื่อลูกค้า", "ຊື່ລູກຄ້າ"], ["รายการ", "ລາຍການ"], ["จำนวน", "ຈຳນວນ"], ["ราคา/เครื่อง", "ລາຄາ/ເຄື່ອງ"], ["รวมทั้งสิ้น", "ລວມທັງສິ້ນ"], ["เลขที่", "ເລກທີ່"], ["วันที่", "ວັນທີ"], ["ขอบคุณที่ใช้บริการ", "ຂອບໃຈທີ່ໃຊ້ບໍລິການ"], ["ราคานี้อาจเปลี่ยนแปลงได้ กรุณาสอบถามก่อนสั่งซื้อ", "ລາຄານີ້ອາດປ່ຽນແປງໄດ້ ກະລຸນາສອບຖາມກ່ອນສັ່ງຊື້"], ["พิมพ์ไม่ได้ในมุมมองนี้ ลองบันทึกเป็นไฟล์แล้วเปิดพิมพ์", "ພິມບໍ່ໄດ້ໃນມຸມມອງນີ້ ລອງບັນທຶກເປັນໄຟລ໌ແລ້ວເປີດພິມ"], ["บันทึกเป็นไฟล์", "ບັນທຶກເປັນໄຟລ໌"], ["พิมพ์", "ພິມ"], ["ข้อมูลร้าน", "ຂໍ້ມູນຮ້ານ"], ["แสดงบนใบเสร็จและใบเสนอราคา", "ສະແດງເທິງໃບຮັບເງິນ ແລະ ໃບສະເໜີລາຄາ"], ["เบอร์โทร", "ເບີໂທ"], ["ที่อยู่", "ທີ່ຢູ່"], ["บันทึกข้อมูลร้านแล้ว", "ບັນທຶກຂໍ້ມູນຮ້ານແລ້ວ"], ["บันทึกข้อมูลร้าน", "ບັນທຶກຂໍ້ມູນຮ້ານ"], ["ส่งออกและสำรองข้อมูล", "ສົ່ງອອກ ແລະ ສຳຮອງຂໍ້ມູນ"], ["ไฟล์ CSV เปิดด้วย Excel ได้ ส่วนไฟล์สำรองใช้นำข้อมูลกลับเข้ามาภายหลัง", "ໄຟລ໌ CSV ເປີດດ້ວຍ Excel ໄດ້ ສ່ວນໄຟລ໌ສຳຮອງໃຊ້ນຳຂໍ້ມູນກັບເຂົ້າມາພາຍຫຼັງ"], ["ส่งออกรายการขาย (CSV)", "ສົ່ງອອກລາຍການຂາຍ (CSV)"], ["ส่งออกรายการรับเข้า (CSV)", "ສົ່ງອອກລາຍການຮັບເຂົ້າ (CSV)"], ["ส่งออกสต็อกคงเหลือ (CSV)", "ສົ່ງອອກສະຕັອກຄົງເຫຼືອ (CSV)"], ["ส่งออกสรุปรายปี (CSV)", "ສົ່ງອອກສະຫຼຸບລາຍປີ (CSV)"], ["ดาวน์โหลดไฟล์สำรองข้อมูล", "ດາວໂຫຼດໄຟລ໌ສຳຮອງຂໍ້ມູນ"], ["นำเข้าไฟล์สำรองข้อมูล", "ນຳເຂົ້າໄຟລ໌ສຳຮອງຂໍ້ມູນ"], ["ยืนยันนำเข้าข้อมูล", "ຢືນຢັນນຳເຂົ້າຂໍ້ມູນ"], ["พบไฟล์สำรอง:", "ພົບໄຟລ໌ສຳຮອງ:"], ["ข้อมูลที่มีอยู่แล้วจะถูกแทนที่ด้วยข้อมูลในไฟล์ (ไม่ลบรายการอื่น)", "ຂໍ້ມູນທີ່ມີຢູ່ແລ້ວຈະຖືກແທນທີ່ດ້ວຍຂໍ້ມູນໃນໄຟລ໌ (ບໍ່ລຶບລາຍການອື່ນ)"], ["ไฟล์นี้ไม่ใช่ไฟล์สำรองของ TK STORE", "ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ສຳຮອງຂອງ TK STORE"], ["กำลังนำเข้า ", "ກຳລັງນຳເຂົ້າ "], ["นำเข้าข้อมูลแล้ว ", "ນຳເຂົ້າຂໍ້ມູນແລ້ວ "], ["นำเข้าข้อมูลแล้ว", "ນຳເຂົ້າຂໍ້ມູນແລ້ວ"], ["นำเข้าไม่สำเร็จ (", "ນຳເຂົ້າບໍ່ສຳເລັດ ("], ["ลองอีกครั้ง", "ລອງອີກຄັ້ງ"], ["บันทึกไฟล์แล้ว", "ບັນທຶກໄຟລ໌ແລ້ວ"], ["บันทึกไฟล์ไม่สำเร็จ", "ບັນທຶກໄຟລ໌ບໍ່ສຳເລັດ"], ["บันทึกไฟล์ไม่ได้ในมุมมองนี้", "ບັນທຶກໄຟລ໌ບໍ່ໄດ້ໃນມຸມມອງນີ້"], ["ราคาซื้อสกุลอื่น", "ລາຄາຊື້ (ສະກຸນອື່ນ)"], ["ราคาขายสกุลอื่น", "ລາຄາຂາຍ (ສະກຸນອື່ນ)"], ["ราคาซื้อ", "ລາຄາຊື້"], ["ช่องทาง", "ຊ່ອງທາງ"], ["รหัส", "ລະຫັດ"], ["หมายเหตุ", "ໝາຍເຫດ"], ["ปี ", "ປີ "], ["ล็อกอิน", "ເຂົ້າສູ່ລະບົບ"], ["ออกจากระบบ", "ອອກຈາກລະບົບ"], ["รหัสผ่านปัจจุบัน", "ລະຫັດຜ່ານປັດຈຸບັນ"], ["ยืนยันรหัสผ่านใหม่", "ຢືນຢັນລະຫັດຜ່ານໃໝ່"], ["รหัสผ่านใหม่", "ລະຫັດຜ່ານໃໝ່"], ["ตั้งรหัสผ่านใหม่", "ຕັ້ງລະຫັດຜ່ານໃໝ່"], ["ยืนยันรหัสผ่าน", "ຢືນຢັນລະຫັດຜ່ານ"], ["รหัสผ่านไม่ถูกต้อง", "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ"], ["รหัสผ่านต้องยาวอย่างน้อย 6 ตัวอักษร", "ລະຫັດຜ່ານຕ້ອງຍາວຢ່າງໜ້ອຍ 6 ຕົວອັກສອນ"], ["รหัสผ่านสองช่องไม่ตรงกัน", "ລະຫັດຜ່ານສອງຊ່ອງບໍ່ກົງກັນ"], ["ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่", "ລອງຜິດຫຼາຍຄັ້ງ ລໍຖ້າຈັກໜ່ອຍແລ້ວລອງໃໝ່"], ["ตั้งรหัสผ่านและเข้าสู่ระบบ", "ຕັ້ງລະຫັດຜ່ານ ແລະ ເຂົ້າສູ່ລະບົບ"], ["ตั้งรหัสผ่านครั้งแรก รหัสนี้ใช้ล็อกอินเข้าหลังบ้านทุกครั้ง", "ຕັ້ງລະຫັດຜ່ານຄັ້ງທຳອິດ ລະຫັດນີ້ໃຊ້ເຂົ້າຫຼັງບ້ານທຸກຄັ້ງ"], ["หลังบ้านสำหรับเจ้าของร้านและพนักงาน กรอกรหัสผ่านเพื่อเข้าสู่ระบบ", "ຫຼັງບ້ານສຳລັບເຈົ້າຂອງຮ້ານ ແລະ ພະນັກງານ ໃສ່ລະຫັດຜ່ານເພື່ອເຂົ້າສູ່ລະບົບ"], ["บัญชีนี้ไม่มีสิทธิ์เข้าหลังบ้าน ต้องเปิดด้วยบัญชีเจ้าของร้านหรือพนักงานที่ได้รับสิทธิ์แก้ไข", "ບັນຊີນີ້ບໍ່ມີສິດເຂົ້າຫຼັງບ້ານ ຕ້ອງເປີດດ້ວຍບັນຊີເຈົ້າຂອງຮ້ານ ຫຼື ພະນັກງານທີ່ໄດ້ຮັບສິດແກ້ໄຂ"], ["รหัสผ่านที่ใช้ล็อกอินเข้าหลังบ้าน", "ລະຫັດຜ່ານທີ່ໃຊ້ເຂົ້າຫຼັງບ້ານ"], ["เปลี่ยนรหัสผ่านแล้ว", "ປ່ຽນລະຫັດຜ່ານແລ້ວ"], ["เปลี่ยนรหัสผ่าน", "ປ່ຽນລະຫັດຜ່ານ"], ["รหัสผ่าน", "ລະຫັດຜ່ານ"], ["ตกลง", "ຕົກລົງ"], ["ทั้งเดือน", "ທັງເດືອນ"], ["วันที่ ", "ວັນທີ "], ["วันนี้ไม่มีรายการรับเข้าหรือขายออก", "ມື້ນີ້ບໍ່ມີລາຍການຮັບເຂົ້າ ຫຼື ຂາຍອອກ"], ["วันนี้ไม่มีรายการรับเข้า", "ມື້ນີ້ບໍ່ມີລາຍການຮັບເຂົ້າ"], ["วันนี้ไม่มีรายการขาย", "ມື້ນີ້ບໍ່ມີລາຍການຂາຍ"], ["เลือกวันที่จากปฏิทิน", "ເລືອກວັນທີຈາກປະຕິທິນ"], ["เลือกดูรูป ราคา และจำนวนคงเหลือของแต่ละรุ่น", "ເລືອກເບິ່ງຮູບ ລາຄາ ແລະ ຈຳນວນຄົງເຫຼືອຂອງແຕ່ລະລຸ້ນ"], ["โทรสอบถาม", "ໂທສອບຖາມ"], ["ทั้งหมด", "ທັງໝົດ"], ["ดูรายละเอียด", "ເບິ່ງລາຍລະອຽດ"], ["รายละเอียด", "ລາຍລະອຽດ"], ["ต่อแถว", "ຕໍ່ແຖວ"], ["ตั้งรหัสผ่านหลังบ้าน (อย่างน้อย 10 ตัวอักษร)", "ຕັ້ງລະຫັດຜ່ານຫຼັງບ້ານ (ຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ)"], ["เชื่อมต่อและเริ่มใช้งาน", "ເຊື່ອມຕໍ່ ແລະ ເລີ່ມໃຊ້ງານ"], ["ตั้งค่าครั้งแรก: เชื่อมกับ GitHub และตั้งรหัสผ่านหลังบ้าน", "ຕັ້ງຄ່າຄັ້ງທຳອິດ: ເຊື່ອມກັບ GitHub ແລະ ຕັ້ງລະຫັດຜ່ານຫຼັງບ້ານ"], ["โหลดไฟล์ตั้งค่าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "ໂຫຼດໄຟລ໌ຕັ້ງຄ່າບໍ່ສຳເລັດ ລອງເປີດໜ້ານີ້ໃໝ່"], ["ใส่รหัสผ่านเพื่อเข้าหลังบ้าน", "ໃສ່ລະຫັດຜ່ານເພື່ອເຂົ້າຫຼັງບ້ານ"], ["กำลังตรวจสอบ…", "ກຳລັງກວດສອບ…"], ["ชื่อบัญชี GitHub (owner)", "ຊື່ບັນຊີ GitHub (owner)"], ["ชื่อ repository", "ຊື່ repository"], ["โทเคน GitHub ไม่ถูกต้องหรือหมดอายุ", "ໂທເຄັນ GitHub ບໍ່ຖືກຕ້ອງ ຫຼື ໝົດອາຍຸ"], ["โทเคน GitHub", "ໂທເຄັນ GitHub"], ["โทเคนนี้เขียนข้อมูลใน repository ไม่ได้ ต้องให้สิทธิ์ Contents: Read and write", "ໂທເຄັນນີ້ຂຽນຂໍ້ມູນໃນ repository ບໍ່ໄດ້ ຕ້ອງໃຫ້ສິດ Contents: Read and write"], ["GitHub ปฏิเสธ (สิทธิ์ไม่พอหรือเรียกบ่อยเกินไป) ลองใหม่ภายหลัง", "GitHub ປະຕິເສດ (ສິດບໍ່ພໍ ຫຼື ເອີ້ນເລື້ອຍເກີນໄປ) ລອງໃໝ່ພາຍຫຼັງ"], ["ไม่พบ repository หรือโทเคนไม่มีสิทธิ์ใน repository นี้", "ບໍ່ພົບ repository ຫຼື ໂທເຄັນບໍ່ມີສິດໃນ repository ນີ້"], ["ข้อมูลบน GitHub เปลี่ยนพร้อมกัน ลองอีกครั้ง", "ຂໍ້ມູນໃນ GitHub ປ່ຽນພ້ອມກັນ ລອງອີກຄັ້ງ"], ["เชื่อมต่อ GitHub ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่", "ເຊື່ອມຕໍ່ GitHub ບໍ່ສຳເລັດ ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່"], ["ชื่อบัญชีหรือชื่อ repository ไม่ถูกต้อง", "ຊື່ບັນຊີ ຫຼື ຊື່ repository ບໍ່ຖືກຕ້ອງ"], ["ใส่โทเคน GitHub", "ໃສ່ໂທເຄັນ GitHub"], ["รหัสผ่านต้องยาวอย่างน้อย 10 ตัวอักษร", "ລະຫັດຜ່ານຕ້ອງຍາວຢ່າງໜ້ອຍ 10 ຕົວອັກສອນ"], ["repository นี้ตั้งค่าไว้แล้ว ใช้รหัสผ่านเดิมล็อกอินได้เลย", "repository ນີ້ຕັ້ງຄ່າໄວ້ແລ້ວ ໃຊ້ລະຫັດຜ່ານເດີມເຂົ້າໄດ້ເລີຍ"], ["มีข้อมูลเดิมอยู่แล้ว ต้องใช้รหัสผ่านเดิมของข้อมูลนั้น", "ມີຂໍ້ມູນເດີມຢູ່ແລ້ວ ຕ້ອງໃຊ້ລະຫັດຜ່ານເດີມຂອງຂໍ້ມູນນັ້ນ"], ["ถอดรหัสข้อมูลไม่ได้ รหัสผ่านอาจไม่ตรงกับข้อมูลที่เก็บไว้", "ຖອດລະຫັດຂໍ້ມູນບໍ່ໄດ້ ລະຫັດຜ່ານອາດບໍ່ກົງກັບຂໍ້ມູນທີ່ເກັບໄວ້"], ["เปลี่ยนรหัสผ่านไม่สำเร็จ รหัสเดิมยังใช้ได้ ลองอีกครั้ง", "ປ່ຽນລະຫັດຜ່ານບໍ່ສຳເລັດ ລະຫັດເດີມຍັງໃຊ້ໄດ້ ລອງອີກຄັ້ງ"], ["กำลังบันทึกขึ้น GitHub…", "ກຳລັງບັນທຶກຂຶ້ນ GitHub…"], ["บันทึกขึ้น GitHub แล้ว", "ບັນທຶກຂຶ້ນ GitHub ແລ້ວ"], ["บันทึกขึ้น GitHub ไม่สำเร็จ แตะเพื่อลองใหม่", "ບັນທຶກຂຶ້ນ GitHub ບໍ່ສຳເລັດ ແຕະເພື່ອລອງໃໝ່"], ["โหลดข้อมูลสินค้าไม่สำเร็จ ลองเปิดหน้านี้ใหม่", "ໂຫຼດຂໍ້ມູນສິນຄ້າບໍ່ສຳເລັດ ລອງເປີດໜ້ານີ້ໃໝ່"], ["เลือกจากแกลลอรี่", "ເລືອກຈາກແກລເລີຣີ"], ["ถ่ายรูป", "ຖ່າຍຮູບ"], ["ติดต่อ หรือ ทักแชท :", "ຕິດຕໍ່ ຫຼື ທັກແຊັດ :"], ["QR code หน้าร้าน", "QR code ໜ້າຮ້ານ"], ["ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน", "ໃຫ້ລູກຄ້າສະແກນເພື່ອເບິ່ງສິນຄ້າໜ້າຮ້ານ ບໍ່ຕ້ອງລັອກອິນ"], ["บันทึก QR code ลงเครื่อง", "ບັນທຶກ QR code ລົງເຄື່ອງ"], ["บันทึก QR code แล้ว", "ບັນທຶກ QR code ແລ້ວ"], ["คัดลอกลิงก์แล้ว", "ຄັດລອກລິ້ງແລ້ວ"], ["คัดลอกลิงก์นี้", "ຄັດລອກລິ້ງນີ້"], ["คัดลอกลิงก์", "ຄັດລອກລິ້ງ"], ["บันทึกไม่สำเร็จ", "ບັນທຶກບໍ່ສຳເລັດ"], ["ชื่อร้าน", "ຊື່ຮ້ານ"], ["โลโก้ร้าน", "ໂລໂກ້ຮ້ານ"], ["เลือกจากแกลเลอรี", "ເລືອກຈາກແກລເລີຣີ"], ["ถ่ายรูปสด", "ຖ່າຍຮູບສົດ"], ["ลบรูป", "ລົບຮູບ"], ["คำโปรยใต้ชื่อร้าน", "ຄຳໂປຣຍໃຕ້ຊື່ຮ້ານ"], ["คำโปรยภาษาลาว", "ຄຳໂປຣຍພາສາລາວ"], ["คำโปรยภาษาอังกฤษ", "ຄຳໂປຣຍພາສາອັງກິດ"], ["ช่องทางติดต่อ (Line / อื่นๆ)", "ຊ່ອງທາງຕິດຕໍ່ (Line / ອື່ນໆ)"], ["WhatsApp (+856…)", "WhatsApp (+856…)"], ["แสดงบนหน้าร้าน ใบเสร็จและใบเสนอราคา", "ສະແດງໃນໜ້າຮ້ານ ໃບຮັບເງິນ ແລະ ໃບສະເໜີລາຄາ"], ["เลือกโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "ເລືອກໂລໂກ້ແລ້ວ ກົດບັນທຶກຂໍ້ມູນຮ້ານເພື່ອໃຊ້ງານ"], ["ลบโลโก้แล้ว กดบันทึกข้อมูลร้านเพื่อใช้งาน", "ລົບໂລໂກ້ແລ້ວ ກົດບັນທຶກຂໍ້ມູນຮ້ານເພື່ອໃຊ້ງານ"], ["สินค้าทั้งหมด", "ສິນຄ້າທັງໝົດ"], ["ราคาชัดเจน", "ລາຄາຊັດເຈນ"], ["แสดงราคาทุกรุ่น ทั้งกีบและบาท", "ສະແດງລາຄາທຸກລຸ້ນ ທັງກີບ ແລະ ບາດ"], ["เช็กสต็อกจริง", "ເຊັກສະຕັອກຈິງ"], ["จำนวนคงเหลืออัปเดตตามที่ขายจริง", "ຈຳນວນຄົງເຫຼືອອັບເດດຕາມທີ່ຂາຍຈິງ"], ["ทักได้ทันที", "ທັກໄດ້ທັນທີ"], ["โทรหรือแชต WhatsApp ได้เลย", "ໂທ ຫຼື ແຊັດ WhatsApp ໄດ້ເລີຍ"], ["เรียงตาม", "ຮຽງຕາມ"], ["ราคา: ต่ำไปสูง", "ລາຄາ: ຕ່ຳໄປສູງ"], ["ราคา: สูงไปต่ำ", "ລາຄາ: ສູງໄປຕ່ຳ"], ["มีของก่อน", "ມີຂອງກ່ອນ"], ["ดูสินค้า ↓", "ເບິ່ງສິນຄ້າ ↓"], ["ล้างคำค้น", "ລ້າງຄຳຄົ້ນ"], ["สินค้าแนะนำ", "ສິນຄ້າແນະນຳ"], ["ดูทั้งหมด ›", "ເບິ່ງທັງໝົດ ›"], ["รีวิวการติดตั้งล่าสุด", "ຣີວິວການຕິດຕັ້ງລ່າສຸດ"], ["รีวิวการติดตั้งของเรา", "ຣີວິວການຕິດຕັ້ງຂອງພວກເຮົາ"], ["ผลงานติดตั้งกล้องวงจรปิดจากหน้างานจริง", "ຜົນງານຕິດຕັ້ງກ້ອງວົງຈອນປິດຈາກໜ້າງານຈິງ"], ["รีวิวการติดตั้ง", "ຣີວິວການຕິດຕັ້ງ"], ["เพิ่มรีวิวพร้อมรูป แล้วจะแสดงที่หน้าร้านทันที", "ເພີ່ມຣີວິວພ້ອມຮູບ ແລ້ວຈະສະແດງທີ່ໜ້າຮ້ານທັນທີ"], ["หัวข้อรีวิว", "ຫົວຂໍ້ຣີວິວ"], ["สถานที่ติดตั้ง (ไม่บังคับ)", "ສະຖານທີ່ຕິດຕັ້ງ (ບໍ່ບັງຄັບ)"], ["วันที่ติดตั้ง", "ວັນທີຕິດຕັ້ງ"], ["รายละเอียดรีวิว", "ລາຍລະອຽດຣີວິວ"], ["รูปภาพ (สูงสุด 6 รูป)", "ຮູບພາບ (ສູງສຸດ 6 ຮູບ)"], ["บันทึกรีวิว", "ບັນທຶກຣີວິວ"], ["ยกเลิกการแก้ไข", "ຍົກເລີກການແກ້ໄຂ"], ["รีวิวทั้งหมด", "ຣີວິວທັງໝົດ"], ["เช่น ติดตั้งกล้อง 4 ตัว ที่ร้านอาหาร", "ເຊັ່ນ ຕິດຕັ້ງກ້ອງ 4 ໂຕ ທີ່ຮ້ານອາຫານ"], ["เช่น ร้านอาหาร ในเมืองเวียงจันทน์", "ເຊັ່ນ ຮ້ານອາຫານ ໃນເມືອງວຽງຈັນ"], ["เล่าการติดตั้ง อุปกรณ์ที่ใช้ และความพึงพอใจของลูกค้า", "ເລົ່າການຕິດຕັ້ງ ອຸປະກອນທີ່ໃຊ້ ແລະ ຄວາມພໍໃຈຂອງລູກຄ້າ"], ["เมนูหน้าร้าน", "ເມນູໜ້າຮ້ານ"], ["โปสเตอร์ QR code หน้าร้าน", "ໂປສເຕີ QR code ໜ້າຮ້ານ"], ["ให้ลูกค้าสแกนเพื่อดูสินค้าหน้าร้าน ไม่ต้องล็อกอิน มีโลโก้และชื่อร้าน ข้อความในรูปเปลี่ยนตามภาษาที่เลือก", "ໃຫ້ລູກຄ້າສະແກນເພື່ອເບິ່ງສິນຄ້າໜ້າຮ້ານ ບໍ່ຕ້ອງລັອກອິນ ມີໂລໂກ້ ແລະ ຊື່ຮ້ານ ຂໍ້ຄວາມໃນຮູບປ່ຽນຕາມພາສາທີ່ເລືອກ"], ["บันทึกโปสเตอร์ลงเครื่อง", "ບັນທຶກໂປສເຕີລົງເຄື່ອງ"], ["บันทึกเฉพาะ QR", "ບັນທຶກສະເພາະ QR"]]};
 var TR={};
 function buildTr(l){var list=DICT[l].slice().sort(function(a,b){return b[0].length-a[0].length;});var m={};list.forEach(function(p){m[p[0]]=p[1];});
   var re=new RegExp(list.map(function(p){return p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g');TR[l]={m:m,re:re};}
