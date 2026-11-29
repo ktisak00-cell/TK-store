@@ -625,10 +625,6 @@ html[data-lang="lo"]{--body:'Noto Sans Lao','Noto Sans Thai',system-ui,sans-seri
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><div><b>เช็กสต็อกจริง</b><span>จำนวนคงเหลืออัปเดตตามที่ขายจริง</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><div><b>ทักได้ทันที</b><span>โทรหรือแชต WhatsApp ได้เลย</span></div></li>
       </ul>
-      <div id="h-featsec">
-        <div class="shead"><h3>สินค้าแนะนำ</h3><a class="more" href="#models">ดูทั้งหมด ›</a></div>
-        <div id="h-feat"></div>
-      </div>
       <div id="h-revsec" hidden>
         <div class="shead"><h3>รีวิวการติดตั้งล่าสุด</h3><a class="more" href="#reviews">ดูทั้งหมด ›</a></div>
         <div id="h-rev"></div>
@@ -1764,13 +1760,8 @@ function rvcard(r,compact){
   return h+'<div class="rvbody">'+(r.title?'<h4 data-nt>'+esc(r.title)+'</h4>':'')+(meta?'<div class="rvmeta" data-nt>'+esc(meta)+'</div>':'')+(r.text?'<p data-nt>'+esc(r.text)+'</p>':'')+'</div></article>';
 }
 function renderHome(){
-  var inst=D.models.filter(function(o){return o.stock>0;});
-  var ft=inst.filter(function(o){return o.imageId;}).concat(inst.filter(function(o){return !o.imageId;})).slice(0,4);
-  $('h-featsec').hidden=!ft.length;
-  var h=ft.length?'<div class="sgrid c2" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+ft.map(function(o,i){return scard(o,i);}).join('')+'</div>':'';
-  if($('h-feat').dataset.h!==h){$('h-feat').dataset.h=h;$('h-feat').innerHTML=h;}
   var rv=revList().slice(0,3);$('h-revsec').hidden=!rv.length;
-  h=rv.length?'<div class="rvlist">'+rv.map(function(r){return rvcard(r,true);}).join('')+'</div>':'';
+  var h=rv.length?'<div class="rvlist">'+rv.map(function(r){return rvcard(r,true);}).join('')+'</div>':'';
   if($('h-rev').dataset.h!==h){$('h-rev').dataset.h=h;$('h-rev').innerHTML=h;}
 }
 function renderReviews(){
